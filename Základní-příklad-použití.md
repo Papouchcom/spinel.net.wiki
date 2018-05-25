@@ -24,7 +24,7 @@ namespace QuidoApp
 
             // Příklad pro Quido ETH na adrese 192.168.1.123 s datovým portem 10001:
             // Upozornění: Quido musí být v režimu TCP server!
-            ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.124;Port=10001";
+            ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.123;Port=10001";
 
             if (!ci.Open(true))
             {

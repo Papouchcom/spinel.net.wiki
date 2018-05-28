@@ -1,6 +1,6 @@
 ## Changelog - přehled důležitých změn
 #### 2018-05-24
-1. Umístění projektu sem na na GitHub.
+1. Umístění projektu sem na GitHub.
 
 #### 2017-11-09 ([commit](https://github.com/Papouchcom/quido.net/commit/018f97c5c4020ebbf731dd8346f9c4561b071356))
 1. Přidána funkce pro čtení sériového čísla - "CmdGetSN".

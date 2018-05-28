@@ -10,7 +10,7 @@ if (quido.CmdGetInfo(out SpinelDeviceVersion ver))
 else
     Console.WriteLine("CmdGetInfo: Error");
 ```
-Výstup: 
+#### Výstup: 
 > Description: Quido ETH 4/4  
 > ProductId: 254  
 > HardwareId: 3  

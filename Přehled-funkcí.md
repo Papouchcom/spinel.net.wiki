@@ -80,13 +80,27 @@ public bool CmdGetCounter(byte index, out int counter, bool erase = false);
 `index` je číslo vstupu (číslováno od 1).  
 `counter` je stav počítadla.  
 `erase` je volitelný parametr. True znamená, že po přečtení stavu má být počítadlo vynulováno.  
-#### Příklad přečtení poču jednotek z počítadla na vstupu IN 2:
+#### Příklad přečtení počtu jednotek z počítadla na vstupu IN 2:
 ```c#
 if (quido.CmdGetCounter(2, out int counter))
     Console.WriteLine($"Counter value is {counter}.");
 ```
 #### Výstup: 
 > Counter value is 12348.  
+
+## `CmdSetCounterSettings()` - nastavení počítadla na vstupu
+#### Deklarace:
+```c#
+public bool CmdSetCounterSettings(byte index, bool rising, bool falling);
+```
+`index` je číslo vstupu (číslováno od 1).  
+`rising` znamená počítání náběžných hran na vstupu (změn z neaktivní na aktivní). Pokud je zde true, náběžné hrany se počítají.  
+`falling` znamená počítání sestupných hran na vstupu (změn z aktivní na neaktivní). Pokud je zde true, sestupné hrany se počítají.  
+#### Příklad nastaví počítadlo na vstupu IN 4 na počítání náběžných hran:
+```c#
+if (quido.CmdSetCounterSettings(4, true, false))
+    Console.WriteLine("Ok");
+```
 
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:

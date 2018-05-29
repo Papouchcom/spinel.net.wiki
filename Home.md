@@ -1,3 +1,8 @@
+#### Nepřehlédněte: 
+* [Základní příklad použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
+* [Dokumentace funkcí knihovny Spinel.NET](https://github.com/Papouchcom/quido.net/wiki/Dokumentace-funkc%C3%AD)  
+* [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Spinel.NET můžete použít i pro komunikaci s jinými zařízeními.
+
 ## Changelog - přehled důležitých změn
 #### 2018-05-24
 1. Umístění projektu sem na GitHub.

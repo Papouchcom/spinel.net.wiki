@@ -72,6 +72,22 @@ if (quido.CmdGetInputs(out bool[] inputs))
 > Input 7 is OFF.  
 > Input 8 is OFF.  
 
+## `CmdGetCounter()` - čtení stavu počítadla změn na vstupu
+#### Deklarace:
+```c#
+public bool CmdGetCounter(byte index, out int counter, bool erase = false);
+```
+`index` je číslo vstupu (číslováno od 1).  
+`counter` je stav počítadla.  
+`erase` je volitelný parametr. True znamená, že po přečtení stavu má být počítadlo vynulováno.  
+#### Příklad přečtení poču jednotek z počítadla na vstupu IN 2:
+```c#
+if (quido.CmdGetCounter(2, out int counter))
+    Console.WriteLine($"Counter value is {counter}.");
+```
+#### Výstup: 
+> Counter value is 12348.  
+
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
 ```c#

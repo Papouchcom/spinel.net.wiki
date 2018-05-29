@@ -1,4 +1,4 @@
-Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).  
+Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). (Na seznamu funkcí ještě pracujeme, takže zatím není kompletní.)  
 
 ## `CmdSetOutput()` - ovládání výstupů (relé)
 #### Deklarace:

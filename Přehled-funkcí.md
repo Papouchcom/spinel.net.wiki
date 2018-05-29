@@ -1,5 +1,19 @@
 Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).  
 
+## `CmdSetOutput()` - sepnutí výstupů (relé)
+#### Deklarace:
+```c#
+public bool CmdSetOutput(byte rele, bool value, byte timer = 0);
+```
+`rele` je číslo výstupu (číslováno od 1).  
+`value` je true/false pro sepnutí/rozepnutí výstupu.  
+`timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 0 až 255, které představuje nastavení na 0,5 až 127,5 sec.  
+#### Příklad sepnutí výstupu OUT 3 na 5 sec:
+```c#
+if (!quido.CmdSetOutput(3, true, 10)) 
+    Console.WriteLine("Nedošlo k sepnutí výstupu 3");
+```
+
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
 ```c#

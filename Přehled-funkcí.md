@@ -10,8 +10,10 @@ public bool CmdSetOutput(byte rele, bool value, byte timer = 0);
 `timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 0 až 255, které představuje nastavení na 0,5 až 127,5 sec.  
 #### Příklad sepnutí výstupu OUT 3 na 5 sec:
 ```c#
-if (!quido.CmdSetOutput(3, true, 10)) 
-    Console.WriteLine("Nedošlo k sepnutí výstupu 3");
+if (quido.CmdSetOutput(3, true, 10)) 
+    Console.WriteLine("Ok");
+else
+    Console.WriteLine("Error");
 ```
 
 ## `CmdGetOutputs()` - čtení stavu výstupů (relé)

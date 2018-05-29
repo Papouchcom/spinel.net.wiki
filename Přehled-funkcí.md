@@ -94,13 +94,36 @@ if (quido.CmdGetCounter(2, out int counter))
 public bool CmdSetCounterSettings(byte index, bool rising, bool falling);
 ```
 `index` je číslo vstupu (číslováno od 1).  
-`rising` znamená počítání náběžných hran na vstupu (změn z neaktivní na aktivní). Pokud je zde true, náběžné hrany se počítají.  
-`falling` znamená počítání sestupných hran na vstupu (změn z aktivní na neaktivní). Pokud je zde true, sestupné hrany se počítají.  
+`rising` znamená počítání náběžných hran na vstupu (změn z neaktivní na aktivní). Pokud je zde true, náběžné hrany se budou počítat.  
+`falling` znamená počítání sestupných hran na vstupu (změn z aktivní na neaktivní). Pokud je zde true, sestupné hrany se budou počítat.  
 #### Příklad nastaví počítadlo na vstupu IN 4 na počítání náběžných hran:
 ```c#
 if (quido.CmdSetCounterSettings(4, true, false))
     Console.WriteLine("Ok");
 ```
+
+## `CmdGetCounterSettings()` - čtení nastavení počítadla na vstupu
+#### Deklarace:
+```c#
+public bool CmdGetCounterSettings(byte index, out bool rising, out bool falling);
+```
+`index` je číslo vstupu (číslováno od 1).  
+`rising` znamená počítání náběžných hran na vstupu (změn z neaktivní na aktivní). Pokud je zde true, náběžné hrany se počítají.  
+`falling` znamená počítání sestupných hran na vstupu (změn z aktivní na neaktivní). Pokud je zde true, sestupné hrany se počítají.  
+#### Příklad:
+```c#
+string state;
+if (quido.CmdGetCounterSettings(4, out bool rising, out bool falling))
+{
+    state = rising ? "ON" : "OFF";
+    Console.WriteLine($"Rising counter is {state}.");
+    state = falling ? "ON" : "OFF";
+    Console.WriteLine($"Falling counter is {state}.");
+}
+```
+#### Výstup: 
+> Rising counter is ON.  
+> Falling counter is OFF.  
 
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:

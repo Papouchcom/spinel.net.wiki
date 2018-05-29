@@ -1,4 +1,5 @@
 **Knihovnu Quido.NET je možné pohodlně použít pro komunikaci i s jinými zařízeními, která používají protokol Spinel** (formát 97). Níže uvedený příklad ukazuje, jak Quido.NET použít pro sestavení vlastní instrukce v protokolu Spinel a zpracování odpovědi. Příklad je přededen na instrukci **Měření teploty** (kód `0x51`), kterou umí i Quido.  
+Níže uvedený příklady používá objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).
 ## `SendAndReceive()` - vlastní instrukce protokolu Spinel
 ```c#
     byte inst = 0x51;       // Instrukční kód (INST) - měření teploty

@@ -2,7 +2,9 @@ Níže uvedené příklady používají objekt `quido` tak, jak je definován v 
 
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
-`public bool CmdGetInfo(out SpinelDeviceVersion version);`
+```c#
+public bool CmdGetInfo(out SpinelDeviceVersion version);
+```
 #### Příklad:
 ```c#
 if (quido.CmdGetInfo(out SpinelDeviceVersion ver))
@@ -15,3 +17,20 @@ else
 > ProductId: 254  
 > HardwareId: 3  
 > SoftwareId: 35  
+
+## `CmdGetSN()` - zjištění sériového čísla
+#### Deklarace:
+```c#
+public bool CmdGetSN(out SpinelDeviceSN dev_sn);
+```
+#### Příklad:
+```c#
+if (quido.CmdGetSN(out SpinelDeviceSN sn) && sn.Valid)
+    Console.WriteLine($"S/N: {sn.SerialNumber}\nType: {sn.DeviceType}\nFactory data: {sn.FactoryData}");
+else
+    Console.WriteLine("CmdGetSN: Error");
+```
+#### Výstup: 
+> S/N: 254  
+> Type: 3569  
+> Factory data: 538444585  

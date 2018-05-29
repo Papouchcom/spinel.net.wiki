@@ -14,6 +14,34 @@ if (!quido.CmdSetOutput(3, true, 10))
     Console.WriteLine("Nedošlo k sepnutí výstupu 3");
 ```
 
+## `CmdGetOutputs()` - čtení stavu výstupů (relé)
+#### Deklarace:
+```c#
+public bool CmdGetOutputs(out bool[] outputs);
+```
+`bool[]` je pole bitů se stavy jednotlivých výstupů. Počet bitů je zaokrouhlen na nejbližší vyšší násobek osmi. Takže například u Quida se čtyřmi výstupy se vrací osm hodnot.  
+#### Příklad z Quida se čtyřmi výstupy:
+```c#
+if (quido.CmdGetOutputs(out bool[] outputs))
+{
+    string state;
+    for (int i = 0; i < outputs.Length; i++)
+    {
+        state = outputs[i] ? "ON" : "OFF";
+        Console.WriteLine($"Output {i+1} is {state}.");
+    }
+}
+```
+#### Výstup (platné jsou jen první čtyři hodnoty): 
+> Output 1 is OFF.  
+> Output 2 is OFF.  
+> Output 3 is ON.  
+> Output 4 is OFF.  
+> Output 5 is OFF.  
+> Output 6 is OFF.  
+> Output 7 is OFF.  
+> Output 8 is OFF.  
+
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
 ```c#

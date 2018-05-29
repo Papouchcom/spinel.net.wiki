@@ -1,6 +1,6 @@
 Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).  
 
-## `CmdSetOutput()` - sepnutí výstupů (relé)
+## `CmdSetOutput()` - ovládání výstupů (relé)
 #### Deklarace:
 ```c#
 public bool CmdSetOutput(byte rele, bool value, byte timer = 0);

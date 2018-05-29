@@ -1,30 +1,31 @@
 **Knihovnu Quido.NET je možné pohodlně použít pro komunikaci i s jinými zařízeními, která používají protokol Spinel** (formát 97). Níže uvedený příklad ukazuje, jak Quido.NET použít pro sestavení vlastní instrukce v protokolu Spinel a zpracování odpovědi. Příklad je přededen na instrukci **Měření teploty** (kód `0x51`), kterou umí i Quido.  
+  
 Níže uvedený příklady používá objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).
 ## `SendAndReceive()` - vlastní instrukce protokolu Spinel
 ```c#
-    byte inst = 0x51;       // Instrukční kód (INST) - měření teploty
-    byte[] data = { 0x01 }; // Data instrukce (DATA) - číslo teploměru
+byte inst = 0x51;       // Instrukční kód (INST) - měření teploty
+byte[] data = { 0x01 }; // Data instrukce (DATA) - číslo teploměru
+string txt;
 
-    PacketSpinel97 txPacket = new PacketSpinel97(inst, data);
-    string txt;
+PacketSpinel97 txPacket = new PacketSpinel97(inst, data);
 
-    if (quido.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
-    {
-        if (rxPacket.INST == (int)ResponseACK.AllIsOk) {
-            // Data odpovědi převede na řetězec
-            txt = BitConverter.ToString(rxPacket.SDATA);
-            Console.WriteLine($"Response is Ok.\nHex DATA bytes: {txt}");
+if (quido.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
+{
+    if (rxPacket.INST == (int)ResponseACK.AllIsOk) {
+        // Data odpovědi převede na řetězec
+        txt = BitConverter.ToString(rxPacket.SDATA);
+        Console.WriteLine($"Response is Ok.\nHex DATA bytes: {txt}");
 
-            // Příklad převodu získané hodnoty na výslednou teplotu
-            float temp = (float)(rxPacket.SDATA[1] * 256 + rxPacket.SDATA[2]) / 10;
-            Console.WriteLine($"Current temperature is {temp} °C");
-        }
-        else
-            // Při chybě vypíše kód chyby
-            Console.WriteLine($"Response code: {(ResponseACK)rxPacket.INST}");
+        // Příklad převodu získané hodnoty na výslednou teplotu
+        float temp = (float)(rxPacket.SDATA[1] * 256 + rxPacket.SDATA[2]) / 10;
+        Console.WriteLine($"Current temperature is {temp} °C");
     }
+    else
+        // Při chybě vypíše kód chyby
+        Console.WriteLine($"Response code: {(ResponseACK)rxPacket.INST}");
+}
 ```
-Pro správné fungování příkladu je potřeba také následující deklarace výčtu možných odpovědí zařízení. Jde o kódy Potvrzení dotazu (v dokumentaci označované jako ACK).
+Pro správné fungování příkladu je potřeba také následující deklarace výčtu možných odpovědí zařízení. Jde o kódy _Potvrzení dotazu_ (v dokumentaci označované jako ACK).
 ```c#
 public enum ResponseACK
 {

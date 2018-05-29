@@ -44,6 +44,34 @@ if (quido.CmdGetOutputs(out bool[] outputs))
 > Output 7 is OFF.  
 > Output 8 is OFF.  
 
+## `CmdGetInputs()` - čtení stavu vstupů
+#### Deklarace:
+```c#
+public bool CmdGetInputs(out bool[] inputs);
+```
+`bool[]` je pole bitů se stavy jednotlivých vstupů. Počet bitů je zaokrouhlen na nejbližší vyšší násobek osmi. Takže například u Quida se čtyřmi vstupy se vrací osm hodnot.  
+#### Příklad z Quida se čtyřmi vstupy:
+```c#
+if (quido.CmdGetInputs(out bool[] inputs))
+{
+    string state;
+    for (int i = 0; i < inputs.Length; i++)
+    {
+        state = inputs[i] ? "ON" : "OFF";
+        Console.WriteLine($"Input {i+1} is {state}.");
+    }
+}
+```
+#### Výstup (platné jsou jen první čtyři hodnoty): 
+> Input 1 is ON.  
+> Input 2 is OFF.  
+> Input 3 is OFF.  
+> Input 4 is ON.  
+> Input 5 is OFF.  
+> Input 6 is OFF.  
+> Input 7 is OFF.  
+> Input 8 is OFF.  
+
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
 ```c#

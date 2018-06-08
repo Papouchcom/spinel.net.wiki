@@ -13,7 +13,7 @@ PacketSpinel97 txPacket = new PacketSpinel97(inst, data);
 
 if (quido.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
 {
-    if (rxPacket.INST == (int)ResponseACK.AllIsOk) {
+    if (rxPacket.INST == (int)Papouch.Spinel.Spinel97.ResponseACK.AllIsOk) {
         // Data odpovědi převede na řetězec
         txt = BitConverter.ToString(rxPacket.SDATA);
         Console.WriteLine($"Response is Ok.\nHex DATA bytes: {txt}");
@@ -25,21 +25,6 @@ if (quido.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
     else
         // Při chybě vypíše kód chyby
         Console.WriteLine($"Response code: {(ResponseACK)rxPacket.INST}");
-}
-```
-Pro správné fungování příkladu je potřeba také následující deklarace výčtu možných odpovědí zařízení. Jde o kódy _Potvrzení dotazu_ (v dokumentaci označované jako ACK).
-```c#
-public enum ResponseACK
-{
-    AllIsOk = 0x00,
-    AckOtherError = 0x01,
-    InvalidInstructionCode = 0x02,
-    InvalidData = 0x03,
-    AccessDenied = 0x04,
-    DeviceMalfunction = 0x05,
-    NoDataAvailable = 0x06,
-    AutoInfoInputChanged = 0x0D,
-    AutoInfoMeasured = 0x0E
 }
 ```
 #### Příklad výstupu z výše uvedeného kódu:  

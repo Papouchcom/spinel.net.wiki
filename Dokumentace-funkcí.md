@@ -1,6 +1,12 @@
 Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).  
   
-Na seznamu funkcí ještě pracujeme, takže zatím není kompletní. Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+
+#### Hlavní části této stránky:  
+* [Výstupy](#výstupy) - ovládání výstupů, apod.  
+* [Vstupy](#vstupy) - vstupy, čítače na vstupech  
+* [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech  
+* [Ostatní instrukce](##ostatn%C3%AD-instrukce) - zjištění verze a sériového čísla
 
 # Výstupy  
 ## `CmdSetOutput()` - ovládání výstupů (relé)

@@ -1,7 +1,8 @@
 #### Hlavní části této stránky:  
 * [Výstupy](#výstupy) - ovládání výstupů, apod.  
 * [Vstupy](#vstupy) - vstupy, čítače na vstupech  
-* [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech  
+* [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech 
+* [Teploměr](#teploměr) - měření teploty
 * [Ostatní instrukce](#ostatn%C3%AD-instrukce) - zjištění verze a sériového čísla  
 
 Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
@@ -237,6 +238,25 @@ private void OnPacketReceive(PacketSpinel97 packet)
 ```
 #### Výstup:
 > Receive Packet > 2A-61-00-06-31-00-0D-08-28-0D
+
+# Teploměr
+## `CmdGetTemperature()` - měření teploty
+Quido umí měřit teplotu pomocí externího senzoru. (Senzor není standardní součástí každého Quida.)
+#### Deklarace:
+```c#
+public Boolean CmdGetTemperature(out float temp, byte index = 0x01);
+```
+`temp` je teplota v nastavené teplotní jednotce (z výroby má Quido nastaveno °C).  
+`index` je číslo teploměru, číslováno od 1. Ve standardních variantách Quida je zde vždy 1.  
+#### Příklad:
+```c#
+if (quido.CmdGetTemperature(out float temp))
+    Console.WriteLine($"Current temperature is {temp} °C");
+else
+    MessageBox.Show("Temperature is not available.");
+```
+#### Výstup: 
+> Current temperature is 37,3 °C  
 
 # Ostatní instrukce
 ## `CmdGetInfo()` - zjištění verze zařízení

@@ -4,6 +4,9 @@
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Quido.NET můžete použít i pro komunikaci s jinými zařízeními.
 
 ## Changelog - přehled důležitých změn
+#### 2018-06-11 ([commit](https://github.com/Papouchcom/quido.net/commit/de677f7f74b370f9f0695a0e1eae954e4b4b5896))  
+1. Přidána funkce měření teploty `CmdGetTemperature`.
+
 #### 2018-06-08 ([commit](https://github.com/Papouchcom/quido.net/commit/b35500958095c3f34fb1b7f39e1dff9504ef3868))  
 1. BugFix: Pokud nebyl definován event `EventSpinelPacketReceive`, nevyvolaly se ani eventy `EventQuidoInputsChange` a `EventQuidoInputChange`.
 2. New: Do `Papouch.Spinel.Spinel97` přidán výčet možných potvrzení odpovědi od Quida (ACK).

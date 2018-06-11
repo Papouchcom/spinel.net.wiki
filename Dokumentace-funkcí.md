@@ -14,7 +14,7 @@ public bool CmdSetOutput(byte rele, bool value, byte timer = 0);
 ```
 `rele` je číslo výstupu (číslováno od 1).  
 `value` je true/false pro sepnutí/rozepnutí výstupu.  
-`timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 0 až 255, které představuje nastavení na 0,5 až 127,5 sec.  
+`timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 1 až 255, které představuje nastavení na 0,5 až 127,5 sec. Pokud je zadána 0, časování není použito.  
 #### Příklad sepnutí výstupu OUT 3 na 5 sec:
 ```c#
 if (quido.CmdSetOutput(3, true, 10)) 

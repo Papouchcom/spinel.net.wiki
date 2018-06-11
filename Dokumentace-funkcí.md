@@ -137,7 +137,7 @@ Po inicializaci objektu Quido je aktivní **synchroní režim**. V synchroním r
 Událost je vyvolána při jakékoli změně na vstupu. Výstupem je informace o předchozím a aktuálním stavu vstupu.
 #### Deklarace:
 ```c#
-public event EventQuidoInputsChange OnInputsChange;
+public event EventQuidoInputChange OnInputChange;
 ```
 #### Příklad:
 Nejdříve nastaví, aby události `OnInputChange` zpracovávala funkce `OnInputChange` a poté aktivuje asynchronní režim quida. Jakmile se změní stav vstupu, dojde k zavolání funkce `OnInputChange`.
@@ -161,7 +161,7 @@ private void OnInputChange(Papouch.Spinel.Spinel97.Device.Quido.Quido quido, int
 }
 ```
 #### Výstup  
-První informace o změně obsahuje stav všech vstupů. Zde je příklad z Quida ETH 4/4 - všimněte si, že počet výstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
+První informace o změně obsahuje stav všech vstupů. Zde je příklad z Quida ETH 4/4 - všimněte si, že počet vstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
 > InputChange: IN1 is OFF  
 > InputChange: IN2 is OFF  
 > InputChange: IN3 is OFF  
@@ -176,7 +176,46 @@ Další informace o změnách již přicházejí jednotlivě pro konkrétní vst
 > InputChange: IN2 is ON  
 > InputChange: IN2 is OFF  
 
-## `OnPacketReceive` - obecná událost příjmu automatické zprávy
+## `OnInputsChange` - událost změna na vstupech
+Událost je vyvolána při jakékoli změně na vstupu. Výstupem je informace o aktuálním stavu všech vstupů.
+#### Deklarace:
+```c#
+public event EventQuidoInputsChange OnInputsChange;
+```
+#### Příklad:
+Nejdříve nastaví, aby události `OnInputsChange` zpracovávala funkce `OnInputsChange` a poté aktivuje asynchronní režim quida. Jakmile se změní stav některého vstupu, dojde k zavolání funkce `OnInputsChange`.
+```c#
+quido.OnInputsChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputsChange(OnInputsChange); 
+quido.StartListen();
+
+/// <summary>
+/// Funkce je volána při detekci změny na vstupu (jednou pro každou změnu).
+/// </summary>
+/// <param name="quido">Objekt Quida, u kterého jsou sledovány změny na vstupech.</param>
+/// <param name="inputs">Pole bitů s aktuálním stavem všech vstupů. Počet bitů je zaokrouhlený nahoru na násobky osmi. Z tohoto důvodu i u Quida jen se dvěma vstupy má pole 8 položek (položky neexistujících vstupů jsou neplatné a vždy 0).</param>
+private void OnInputsChange(Papouch.Spinel.Spinel97.Device.Quido.Quido quido, Boolean[] inputs)
+{
+    string state;
+    for (int index = 0; index < inputs.Length; index++)
+    {
+        state = inputs[index] ? "ON" : "OFF";
+        Console.WriteLine($"InputsChange: IN{index+1} is {state}");
+    }
+}
+```
+#### Výstup  
+Příklad z Quida ETH 4/4 - všimněte si, že počet vstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
+> InputsChange: IN1 is OFF  
+> InputsChange: IN2 is ON  
+> InputsChange: IN3 is OFF  
+> InputsChange: IN4 is OFF  
+> InputsChange: IN5 is OFF  
+> InputsChange: IN6 is OFF  
+> InputsChange: IN7 is OFF  
+> InputsChange: IN8 is OFF  
+
+## `OnPacketReceive` - událost automatická zpráva
+Událost je vhodná k obecnému příjmu ayutomatických zpráv, což je využitelné i v jiných zařízeních, které komunikují Spinelem a vysílají automatické zprávy.
 #### Deklarace:
 ```c#
 public event EventSpinelPacketReceive OnPacketReceive;

@@ -132,13 +132,57 @@ if (quido.CmdGetCounterSettings(4, out bool rising, out bool falling))
 # Události: Automatické zprávy o změnách
 Po inicializaci objektu Quido je aktivní **synchroní režim**. V synchroním režimu jsou data odesílána i přijímána v kontextu volání dané funkce - nejsou thread-safe!  
 **Asynchronní režim** je možné aktivovat voláním funkce `quido.StartListen()`, deaktivace asynchronního režimu se provádí funkcí `quido.StopListen()`. V asynchronním režimu je aktivován `BackgroundWorker`, který vyřizuje požadavky na odesílání paketů a také přijímá, parseuje a páruje přijaté pakety. Synchronizace mezi voláním příkazu a odpovědí je prováděna pomocí eventů. Funkce jsou v asynchronním režimu thread-safe.  
-## `OnPacketReceive` - příjem paketu o změně
+
+## `OnInputChange` - událost změna na vstupu
+Událost je vyvolána při jakékoli změně na vstupu. Výstupem je informace o předchozím a aktuálním stavu vstupu.
+#### Deklarace:
+```c#
+public event EventQuidoInputsChange OnInputsChange;
+```
+#### Příklad:
+Nejdříve nastaví, aby události `OnInputChange` zpracovávala funkce `OnInputChange` a poté aktivuje asynchronní režim quida. Jakmile se změní stav vstupu, dojde k zavolání funkce `OnInputChange`.
+```c#
+quido.OnInputChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputChange(OnInputChange); 
+quido.StartListen();
+
+/// <summary>
+/// Funkce je volána při detekci změny na vstupu (pro každý vstup samostatně). 
+/// Při první změně na některém vstupu je funkce zavolána pro všechny vstupy, protože není znám předchozí stav. Z tohoto důvodu je prvním volání io_old_stat a io_new_stat shodná u vstupů, na kterých nenastala změna.
+/// Při první změně se funkce zavolá pro počet vstupů zaokrouhlený nahoru na násobky osmi. Z tohoto důvodu přijde například u Quida se čtyřmi vstupy při první změně info o změně i ze vstupů IN5 až IN8.
+/// </summary>
+/// <param name="quido">Objekt Quida, u kterého jsou sledovány změny na vstupech.</param>
+/// <param name="io_index">Číslo vstupu. IN1 = 0</param>
+/// <param name="io_old_stat">Předchozí stav vstupu.</param>
+/// <param name="io_new_stat">Nový stav vstupu.</param>
+private void OnInputChange(Papouch.Spinel.Spinel97.Device.Quido.Quido quido, int io_index, bool io_old_stat, bool io_new_stat)
+{
+    string state = io_new_stat ? "ON" : "OFF";
+    Console.WriteLine($"InputChange: IN{io_index+1} is {state}");
+}
+```
+#### Výstup  
+První informace o změně obsahuje stav všech vstupů. Zde je příklad z Quida ETH 4/4 - všimněte si, že počet výstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
+> InputChange: IN1 is OFF  
+> InputChange: IN2 is OFF  
+> InputChange: IN3 is OFF  
+> InputChange: IN4 is ON  
+> InputChange: IN5 is OFF  
+> InputChange: IN6 is OFF  
+> InputChange: IN7 is OFF  
+> InputChange: IN8 is OFF  
+
+Další informace o změnách již přicházejí jednotlivě pro konkrétní vstupy:  
+> InputChange: IN4 is OFF  
+> InputChange: IN2 is ON  
+> InputChange: IN2 is OFF  
+
+## `OnPacketReceive` - obecná událost příjmu automatické zprávy
 #### Deklarace:
 ```c#
 public event EventSpinelPacketReceive OnPacketReceive;
 ```
 #### Příklad:
-Nejdříve nastaví, aby příchozí automatické zprávy přijímala funkce `OnPacketReceive` a poté aktivuje asynchronní režim quida. Okamžitě po příjmu automatické zprávy je vyvolána událost a zavolána funkce OnPacketReceive.  
+Nejdříve nastaví, aby události `OnPacketReceive` zpracovávala funkce `OnPacketReceive` a poté aktivuje asynchronní režim quida. Jakmile přijde jakákoli automatická zpráva, dojde k zavolání funkce `OnPacketReceive`. 
 ```c#
 quido.OnPacketReceive += new Papouch.Spinel.Spinel97.Device.Device.EventSpinelPacketReceive(OnPacketReceive); 
 quido.StartListen();

@@ -165,7 +165,7 @@ private void OnInputChange(Papouch.Spinel.Spinel97.Device.Quido.Quido quido, int
 }
 ```
 #### Výstup  
-První informace o změně obsahuje stav všech vstupů. Zde je příklad z Quida ETH 4/4 - všimněte si, že počet vstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
+První informace o změně obsahuje stav všech vstupů. Zde je příklad z Quida ETH 4/4, které má čtyři vstupy - všimněte si, že počet vstupů je zaokrouhlen nahoru na nejbližší násobek osmi:
 > InputChange: IN1 is OFF  
 > InputChange: IN2 is OFF  
 > InputChange: IN3 is OFF  

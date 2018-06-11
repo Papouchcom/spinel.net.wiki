@@ -6,7 +6,7 @@ Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomoc
 * [Výstupy](#výstupy) - ovládání výstupů, apod.  
 * [Vstupy](#vstupy) - vstupy, čítače na vstupech  
 * [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech  
-* [Ostatní instrukce](##ostatn%C3%AD-instrukce) - zjištění verze a sériového čísla
+* [Ostatní instrukce](#ostatn%C3%AD-instrukce) - zjištění verze a sériového čísla
 
 # Výstupy  
 ## `CmdSetOutput()` - ovládání výstupů (relé)

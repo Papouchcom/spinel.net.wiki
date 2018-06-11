@@ -2,6 +2,7 @@ Níže uvedené příklady používají objekt `quido` tak, jak je definován v 
   
 Na seznamu funkcí ještě pracujeme, takže zatím není kompletní. Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
 
+# Výstupy  
 ## `CmdSetOutput()` - ovládání výstupů (relé)
 #### Deklarace:
 ```c#
@@ -46,6 +47,7 @@ if (quido.CmdGetOutputs(out bool[] outputs))
 > Output 7 is OFF.  
 > Output 8 is OFF.  
 
+# Vstupy
 ## `CmdGetInputs()` - čtení stavu vstupů
 #### Deklarace:
 ```c#
@@ -127,6 +129,29 @@ if (quido.CmdGetCounterSettings(4, out bool rising, out bool falling))
 > Rising counter is ON.  
 > Falling counter is OFF.  
 
+# Události: Automatické zprávy o změnách
+Po inicializaci objektu Quido je aktivní **synchroní režim**. V synchroním režimu jsou data odesílána i přijímána v kontextu volání dané funkce - nejsou thread-safe!  
+**Asynchronní režim** je možné aktivovat voláním funkce `quido.StartListen()`, deaktivace asynchronního režimu se provádí funkcí `quido.StopListen()`. V asynchronním režimu je aktivován `BackgroundWorker`, který vyřizuje požadavky na odesílání paketů a také přijímá, parseuje a páruje přijaté pakety. Synchronizace mezi voláním příkazu a odpovědí je prováděna pomocí eventů. Funkce jsou v asynchronním režimu thread-safe.  
+## `OnPacketReceive` - příjem paketu o změně
+#### Deklarace:
+```c#
+public event EventSpinelPacketReceive OnPacketReceive;
+```
+#### Příklad:
+Nejdříve nastaví, aby příchozí automatické zprávy přijímala funkce `OnPacketReceive` a poté aktivuje asynchronní režim quida. Okamžitě po příjmu automatické zprávy je vyvolána událost a zavolána funkce OnPacketReceive.  
+```c#
+quido.OnPacketReceive += new Papouch.Spinel.Spinel97.Device.Device.EventSpinelPacketReceive(OnPacketReceive); 
+quido.StartListen();
+
+private void OnPacketReceive(PacketSpinel97 packet)
+{
+    Console.WriteLine("Receive Packet > " + BitConverter.ToString(packet.GetBin()));
+}
+```
+#### Výstup:
+> Receive Packet > 2A-61-00-06-31-00-0D-08-28-0D
+
+# Ostatní instrukce
 ## `CmdGetInfo()` - zjištění verze zařízení
 #### Deklarace:
 ```c#

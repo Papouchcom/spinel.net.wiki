@@ -17,13 +17,13 @@ namespace QuidoApp
         {
             InitializeComponent();
 
-            ci = new CiTcpClient();
-
             // Příklad pro Quido RS (se sériovým portem):
+            // ci = new CiSerialPort();
             // ci.ConfigString = "provider=SERIAL_PORT;PortName=COM11;BaudRate=115200";
 
             // Příklad pro Quido ETH na adrese 192.168.1.123 s datovým portem 10001:
             // Upozornění: Quido musí být v režimu TCP server!
+            ci = new CiTcpClient();
             ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.123;Port=10001";
 
             if (!ci.Open(true))

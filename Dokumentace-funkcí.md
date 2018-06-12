@@ -3,7 +3,7 @@
 * [Vstupy](#vstupy) - vstupy, čítače na vstupech  
 * [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech 
 * [Teploměr](#teploměr) - měření teploty
-* [Ostatní instrukce](#ostatn%C3%AD-instrukce) - zjištění verze a sériového čísla  
+* [Ostatní instrukce](#ostatn%C3%AD-instrukce) - verze, sériové číslo, status  
 
 Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
 
@@ -259,7 +259,7 @@ else
 > Current temperature is 37,3 °C  
 
 # Ostatní instrukce
-## `CmdGetInfo()` - zjištění verze zařízení
+## `CmdGetInfo()` - čtení verze zařízení
 #### Deklarace:
 ```c#
 public bool CmdGetInfo(out SpinelDeviceVersion version);
@@ -277,7 +277,7 @@ else
 > HardwareId: 3  
 > SoftwareId: 35  
 
-## `CmdGetSN()` - zjištění sériového čísla
+## `CmdGetSN()` - čtení sériového čísla
 #### Deklarace:
 ```c#
 public bool CmdGetSN(out SpinelDeviceSN dev_sn);
@@ -293,3 +293,36 @@ else
 > S/N: 254  
 > Type: 3569  
 > Factory data: 538444585  
+
+## `CmdGetStatus()` - čtení statusu zařízení
+Status je uživatelsky definované číslo, které lze využít k zjištění stavu přístroje. Po zapnutí přístroje, nebo po resetu (i softwarovém) je automaticky nastaven status 0x00. Pokud je instrukcí `CmdSetStatus` přestaven na jinou
+hodnotu, lze později snadno identifikovat, v jakém stavu se přístroj nachází.  
+#### Deklarace:
+```c#
+public Boolean CmdGetStatus(out int dev_status)
+```
+`dev_status` Int s platným rozsahem 0 až 255. Pokud je -1, čtení se nepodařilo a i výstupem instrukce je false.  
+#### Příklad:
+```c#
+if (quido.CmdGetStatus(out int sts))
+    Console.WriteLine($"Status is {sts}");
+else
+    MessageBox.Show("Error");
+```
+#### Výstup: 
+> Status is 42  
+
+## `CmdSetStatus()` - nastavení statusu zařízení
+#### Deklarace:
+```c#
+public Boolean CmdSetStatus(byte dev_status)
+```
+#### Příklad:
+```c#
+if (quido.CmdSetStatus(42))
+    Console.WriteLine("Ok");
+else
+    MessageBox.Show("Error");
+```
+#### Výstup: 
+> Ok  

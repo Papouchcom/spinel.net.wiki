@@ -4,6 +4,9 @@
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Quido.NET můžete použít i pro komunikaci s jinými zařízeními.
 
 ## Changelog - přehled důležitých změn
+#### 2018-06-11 ([commit](https://github.com/Papouchcom/quido.net/commit/85684830c032f56a2f34c84736328f49a46fa3cf))  
+1. Přidány funkce pro čtení a nastavení statusu zařízení.
+
 #### 2018-06-11 ([commit](https://github.com/Papouchcom/quido.net/commit/de677f7f74b370f9f0695a0e1eae954e4b4b5896))  
 1. Přidána funkce měření teploty `CmdGetTemperature`.
 

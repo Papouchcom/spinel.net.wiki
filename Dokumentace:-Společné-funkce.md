@@ -5,7 +5,6 @@ Funkce popsané na této stránce jsou společné pro téměř všechna zaříze
 
 Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
 
-# Ostatní instrukce
 ## `CmdGetInfo()` - čtení verze zařízení
 #### Deklarace:
 ```c#

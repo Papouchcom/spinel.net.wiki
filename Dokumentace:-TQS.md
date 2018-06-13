@@ -9,7 +9,7 @@ Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován
 ```c#
 public Boolean CmdGetTemperature(out float temp)
 ```
-`temp` Aktuálně naměřená teplota. Pokud z nějakého důvodu není dostupná, je zde konstanta `float.NaN`. Přesnost teploty je většinou 0,5 °C. Detailní informace o přesnosti jsou v dokumentaci zařízení.  
+`temp` Aktuálně naměřená teplota. Pokud z nějakého důvodu není aktuální teplota dostupná, vrací se konstanta `float.NaN`. Přesnost teploty je většinou 0,5 °C. Detailní informace o přesnosti jsou v dokumentaci zařízení.  
 #### Příklad:
 ```c#
 if (MyDevice.CmdGetTemperature(out float temp))

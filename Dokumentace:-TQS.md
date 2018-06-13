@@ -13,9 +13,15 @@ public Boolean CmdGetTemperature(out float temp)
 #### Příklad:
 ```c#
 if (MyDevice.CmdGetTemperature(out float temp))
-    Console.WriteLine($"Current temperature is {temp} °C");
+{
+    Console.WriteLine($"Current temperature is {temp} °C");      // Výpis teploty bez zaokrouhlení
+    Console.WriteLine($"Current temperature is {temp:0.0} °C");  // Výpis teploty se zaokrouhlením na formát 0.0
+}
 else
+{
     MessageBox.Show("Temperature is not available.");
+}
 ```
 #### Výstup: 
-> Current temperature is 23,6875 °C  
+> Current temperature is 27,78125 °C  
+> Current temperature is 27,8 °C  

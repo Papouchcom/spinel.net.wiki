@@ -5,7 +5,6 @@ Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován
 
 # Teploměr
 ## `CmdGetTemperature()` - měření teploty
-Čtení teploty z teplotního senzoru.
 #### Deklarace:
 ```c#
 public Boolean CmdGetTemperature(out float temp)

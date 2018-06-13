@@ -98,7 +98,7 @@ else
 > Address is 51 (0x33), Baudrate is 9600  
 
 ## `CmdAllowConfiguration()` - povolení konfigurace
-Povoluje provedení konfigurace. Musí předcházet bezprostředně před voláním funkce pro nastavení komunikačních parametrů. Po jakémkoli následujícím volání funkce (i neplatném) je konfigurace automaticky zakázána. (U této funkce není možné použít univerzální adresu 0xFE.)  
+Povoluje provedení konfigurace. Musí předcházet bezprostředně před voláním funkce pro nastavení komunikačních parametrů `CmdSetCommParams`. Po jakémkoli následujícím volání funkce (i neplatném) je konfigurace automaticky zakázána. (U této funkce není možné použít univerzální adresu 0xFE.)  
 #### Deklarace:
 ```c#
 public Boolean CmdAllowConfiguration()

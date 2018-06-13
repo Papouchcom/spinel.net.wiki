@@ -5,7 +5,7 @@
 * [Teploměr](#teploměr) - měření teploty
 * [Ostatní instrukce](#ostatn%C3%AD-instrukce) - verze, sériové číslo, status  
 
-Níže uvedené příklady používají objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
 
 # Výstupy  
 ## `CmdSetOutput()` - ovládání výstupů (relé)
@@ -18,7 +18,7 @@ public bool CmdSetOutput(byte rele, bool value, byte timer = 0);
 `timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 1 až 255, které představuje nastavení na 0,5 až 127,5 sec. Pokud je zadána 0, časování není použito.  
 #### Příklad sepnutí výstupu OUT 3 na 5 sec:
 ```c#
-if (quido.CmdSetOutput(3, true, 10)) 
+if (MyDevice.CmdSetOutput(3, true, 10)) 
     Console.WriteLine("Ok");
 else
     Console.WriteLine("Error");
@@ -32,7 +32,7 @@ public bool CmdGetOutputs(out bool[] outputs);
 `bool[]` je pole bitů se stavy jednotlivých výstupů. Počet bitů je zaokrouhlen na nejbližší vyšší násobek osmi. Takže například u Quida se čtyřmi výstupy se vrací osm hodnot.  
 #### Příklad z Quida se čtyřmi výstupy:
 ```c#
-if (quido.CmdGetOutputs(out bool[] outputs))
+if (MyDevice.CmdGetOutputs(out bool[] outputs))
 {
     string state;
     for (int i = 0; i < outputs.Length; i++)
@@ -61,7 +61,7 @@ public bool CmdGetInputs(out bool[] inputs);
 `bool[]` je pole bitů se stavy jednotlivých vstupů. Počet bitů je zaokrouhlen na nejbližší vyšší násobek osmi. Takže například u Quida se čtyřmi vstupy se vrací osm hodnot.  
 #### Příklad z Quida se čtyřmi vstupy:
 ```c#
-if (quido.CmdGetInputs(out bool[] inputs))
+if (MyDevice.CmdGetInputs(out bool[] inputs))
 {
     string state;
     for (int i = 0; i < inputs.Length; i++)
@@ -91,7 +91,7 @@ public bool CmdGetCounter(byte index, out int counter, bool erase = false);
 `erase` je volitelný parametr. True znamená, že po přečtení stavu má být počítadlo vynulováno.  
 #### Příklad přečtení počtu jednotek z počítadla na vstupu IN 2:
 ```c#
-if (quido.CmdGetCounter(2, out int counter))
+if (MyDevice.CmdGetCounter(2, out int counter))
     Console.WriteLine($"Counter value is {counter}.");
 ```
 #### Výstup: 
@@ -107,7 +107,7 @@ public bool CmdSetCounterSettings(byte index, bool rising, bool falling);
 `falling` znamená počítání sestupných hran na vstupu (změn z aktivní na neaktivní). Pokud je zde true, sestupné hrany se budou počítat.  
 #### Příklad nastaví počítadlo na vstupu IN 4 na počítání náběžných hran:
 ```c#
-if (quido.CmdSetCounterSettings(4, true, false))
+if (MyDevice.CmdSetCounterSettings(4, true, false))
     Console.WriteLine("Ok");
 ```
 
@@ -122,7 +122,7 @@ public bool CmdGetCounterSettings(byte index, out bool rising, out bool falling)
 #### Příklad:
 ```c#
 string state;
-if (quido.CmdGetCounterSettings(4, out bool rising, out bool falling))
+if (MyDevice.CmdGetCounterSettings(4, out bool rising, out bool falling))
 {
     state = rising ? "ON" : "OFF";
     Console.WriteLine($"Rising counter is {state}.");
@@ -135,8 +135,8 @@ if (quido.CmdGetCounterSettings(4, out bool rising, out bool falling))
 > Falling counter is OFF.  
 
 # Události: Automatické zprávy o změnách
-Po inicializaci objektu Quido je aktivní **synchroní režim**. V synchroním režimu jsou data odesílána i přijímána v kontextu volání dané funkce - nejsou thread-safe!  
-**Asynchronní režim** je možné aktivovat voláním funkce `quido.StartListen()`, deaktivace asynchronního režimu se provádí funkcí `quido.StopListen()`. V asynchronním režimu je aktivován `BackgroundWorker`, který vyřizuje požadavky na odesílání paketů a také přijímá, parseuje a páruje přijaté pakety. Synchronizace mezi voláním příkazu a odpovědí je prováděna pomocí eventů. Funkce jsou v asynchronním režimu thread-safe.  
+Po inicializaci objektu MyDevice je aktivní **synchroní režim**. V synchroním režimu jsou data odesílána i přijímána v kontextu volání dané funkce - nejsou thread-safe!  
+**Asynchronní režim** je možné aktivovat voláním funkce `MyDevice.StartListen()`, deaktivace asynchronního režimu se provádí funkcí `MyDevice.StopListen()`. V asynchronním režimu je aktivován `BackgroundWorker`, který vyřizuje požadavky na odesílání paketů a také přijímá, parseuje a páruje přijaté pakety. Synchronizace mezi voláním příkazu a odpovědí je prováděna pomocí eventů. Funkce jsou v asynchronním režimu thread-safe.  
 
 ## `OnInputChange` - událost změna na vstupu
 Událost je vyvolána při jakékoli změně na vstupu. Výstupem je informace o předchozím a aktuálním stavu vstupu.
@@ -147,8 +147,8 @@ public event EventQuidoInputChange OnInputChange;
 #### Příklad:
 Nejdříve nastaví, aby události `OnInputChange` zpracovávala funkce `OnInputChange` a poté aktivuje asynchronní režim quida. Jakmile se změní stav vstupu, dojde k zavolání funkce `OnInputChange`.
 ```c#
-quido.OnInputChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputChange(OnInputChange); 
-quido.StartListen();
+MyDevice.OnInputChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputChange(OnInputChange); 
+MyDevice.StartListen();
 
 /// <summary>
 /// Funkce je volána při detekci změny na vstupu (pro každý vstup samostatně). 
@@ -190,8 +190,8 @@ public event EventQuidoInputsChange OnInputsChange;
 #### Příklad:
 Nejdříve nastaví, aby události `OnInputsChange` zpracovávala funkce `OnInputsChange` a poté aktivuje asynchronní režim quida. Jakmile se změní stav některého vstupu, dojde k zavolání funkce `OnInputsChange`.
 ```c#
-quido.OnInputsChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputsChange(OnInputsChange); 
-quido.StartListen();
+MyDevice.OnInputsChange += new Papouch.Spinel.Spinel97.Device.Quido.Quido.EventQuidoInputsChange(OnInputsChange); 
+MyDevice.StartListen();
 
 /// <summary>
 /// Funkce je volána při detekci změny na vstupu (jednou pro každou změnu).
@@ -228,8 +228,8 @@ public event EventSpinelPacketReceive OnPacketReceive;
 #### Příklad:
 Nejdříve nastaví, aby události `OnPacketReceive` zpracovávala funkce `OnPacketReceive` a poté aktivuje asynchronní režim quida. Jakmile přijde jakákoli automatická zpráva, dojde k zavolání funkce `OnPacketReceive`. 
 ```c#
-quido.OnPacketReceive += new Papouch.Spinel.Spinel97.Device.Device.EventSpinelPacketReceive(OnPacketReceive); 
-quido.StartListen();
+MyDevice.OnPacketReceive += new Papouch.Spinel.Spinel97.Device.Device.EventSpinelPacketReceive(OnPacketReceive); 
+MyDevice.StartListen();
 
 private void OnPacketReceive(PacketSpinel97 packet)
 {
@@ -250,7 +250,7 @@ public Boolean CmdGetTemperature(out float temp, byte index = 0x01);
 `index` je číslo teploměru, číslováno od 1. Ve standardních variantách Quida je zde vždy 1.  
 #### Příklad:
 ```c#
-if (quido.CmdGetTemperature(out float temp))
+if (MyDevice.CmdGetTemperature(out float temp))
     Console.WriteLine($"Current temperature is {temp} °C");
 else
     MessageBox.Show("Temperature is not available.");
@@ -266,7 +266,7 @@ public bool CmdGetInfo(out SpinelDeviceVersion version);
 ```
 #### Příklad:
 ```c#
-if (quido.CmdGetInfo(out SpinelDeviceVersion ver))
+if (MyDevice.CmdGetInfo(out SpinelDeviceVersion ver))
     Console.WriteLine($"Description: {ver.Description}\nProductId: {ver.ProductId}\nHardwareId: {ver.HardwareId}\nFirmwareId: {ver.SoftwareId}");
 else
     Console.WriteLine("CmdGetInfo: Error");
@@ -284,7 +284,7 @@ public bool CmdGetSN(out SpinelDeviceSN dev_sn);
 ```
 #### Příklad:
 ```c#
-if (quido.CmdGetSN(out SpinelDeviceSN sn) && sn.Valid)
+if (MyDevice.CmdGetSN(out SpinelDeviceSN sn) && sn.Valid)
     Console.WriteLine($"S/N: {sn.SerialNumber}\nType: {sn.DeviceType}\nFactory data: {sn.FactoryData}");
 else
     Console.WriteLine("CmdGetSN: Error");
@@ -304,7 +304,7 @@ public Boolean CmdGetStatus(out int dev_status)
 `dev_status` Int s platným rozsahem 0 až 255. Pokud je -1, čtení se nepodařilo a i výstupem instrukce je false.  
 #### Příklad:
 ```c#
-if (quido.CmdGetStatus(out int sts))
+if (MyDevice.CmdGetStatus(out int sts))
     Console.WriteLine($"Status is {sts}");
 else
     MessageBox.Show("Error");
@@ -319,7 +319,7 @@ public Boolean CmdSetStatus(byte dev_status)
 ```
 #### Příklad:
 ```c#
-if (quido.CmdSetStatus(42))
+if (MyDevice.CmdSetStatus(42))
     Console.WriteLine("Ok");
 else
     MessageBox.Show("Error");

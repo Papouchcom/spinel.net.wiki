@@ -1,10 +1,13 @@
 #### Hlavní části této stránky:  
-* [Ostatní instrukce](#ostatn%C3%AD-instrukce) - verze, sériové číslo, status  
+* [Verze a sériové číslo](#verze-a-s%C3%A9riov%C3%A9-%C4%8D%C3%ADslo)  
+* [Status zařízení](#status-zařízení)  
+* [Adresování](#adresování) - nastavení adresy a komunikační rychlosti (pro zařízení se sériovým portem)  
 
 Funkce popsané na této stránce jsou společné pro téměř všechna zařízení, která komunikují protokolem Spinel. Mohou nastat určité výjimky, ale spíše jen u zakázkových aplikací nebo úzce specializovaných zařízení.  
 
 Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
 
+# Verze a sériové číslo
 ## `CmdGetInfo()` - čtení verze zařízení
 #### Deklarace:
 ```c#
@@ -40,9 +43,10 @@ else
 > Type: 3569  
 > Factory data: 538444585  
 
-## `CmdGetStatus()` - čtení statusu zařízení
+# Status zařízení
 Status je uživatelsky definované číslo, které lze využít k zjištění stavu přístroje. Po zapnutí přístroje, nebo po resetu (i softwarovém) je automaticky nastaven status 0x00. Pokud je instrukcí `CmdSetStatus` přestaven na jinou
 hodnotu, lze později snadno identifikovat, v jakém stavu se přístroj nachází.  
+## `CmdGetStatus()` - čtení statusu zařízení
 #### Deklarace:
 ```c#
 public Boolean CmdGetStatus(out int dev_status)
@@ -71,4 +75,61 @@ else
     MessageBox.Show("Error");
 ```
 #### Výstup: 
+> Ok  
+
+# Adresování
+Adresování je využitelné většinou jen u zařízeních připojených přes sériové rozhraní (sériový port RS232, RS485, RS422). Použití některých funkcí z této části není u Ethernetových zařízení dovoleno. Ethernetová zařízení je vhodné vždy adresovat univerzální adresou 0xFE.  
+## `CmdGetCommParams()` - čtení adresy a komunikační rychlosti
+(Funkce má význam jen u zařízení komunikujících po sériovém rozhraní.)  
+#### Deklarace:
+```c#
+public Boolean CmdGetCommParams(out byte addr, out int baudrate)
+```
+`addr` Adresa.  
+`baudrate` Komunikační rychlost v Baudech. Pokud je číslo menší než 110, jde o neznámý kód komunikační rychlosti.  
+#### Příklad:
+```c#
+if (MyDevice.CmdGetCommParams(out byte adr, out int baudrate))
+    Console.WriteLine($"Address is {adr} (0x{adr.ToString("X2")}), Baudrate is {baudrate}");
+else
+    Console.WriteLine("Error");
+```
+#### Výstup: 
+> Address is 51 (0x33), Baudrate is 9600  
+
+## `CmdAllowConfiguration()` - povolení konfigurace
+Povoluje provedení konfigurace. Musí předcházet bezprostředně před voláním funkce pro nastavení komunikačních parametrů. Po jakémkoli následujícím volání funkce (i neplatném) je konfigurace automaticky zakázána. (U této funkce není možné použít univerzální adresu 0xFE.)  
+#### Deklarace:
+```c#
+public Boolean CmdAllowConfiguration()
+```
+#### Příklad:
+Kompletní příklad použití je u funkce `CmdSetCommParams`.  
+
+## `CmdSetCommParams()` - nastavení adresy a komunikační rychlosti
+Bezprostředně před voláním této funkce musí být povolena konfugurace pomocí funkce `CmdAllowConfiguration`. Po vykonání instrukce již zařízení komunikuje s novou adresou a komunikační rychlostí. (Funkce má význam jen u zařízení komunikujících po sériovém rozhraní.)  
+#### Deklarace:
+```c#
+public ResponseACK CmdSetCommParams(byte newaddr, int newbaudrate)
+```
+`newaddr` Nová adresa. Musí být z rozsahu 0 až 253.  
+`newbaudrate` Nová komunikační rychlost v Baudech. Musí být jednou ze standardních komunikačních rychlostí jak jsou uvedeny ve výčtu `Baudrates` (110, 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400 Bd). Pokud jde o jinou nestandardní rychlost, uveďte přímo kód rychlosti. Rychlosti použitelné pro konkrétní zařízení jsou uvedeny v jeho dokumentaci. Obecně se dá uvést, že většinou zařízení umí rychlosti od 4800 do 115200 Bd.  
+`ResponseACK` Výčet kódů Potvrzení dotazu (ACK). Byte ACK informuje nadřazené zařízení jak dopadlo zpracování přijaté instrukce.  
+#### Příklad:
+Před změnou adresy nebo komunikační rychlosti touto instrukcí je potřeba používat aktuální adresu zařízení a ne univerzální adresu (0xFE). Adresa 0x31 je definována v duchu ukázkového příkladu například takto:  
+`MyDevice = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0x31);`
+```c#
+if (MyDevice.CmdAllowConfiguration())
+    Console.WriteLine("Configuration allowed");
+else
+    Console.WriteLine("Configuration not allowed!");
+
+ResponseACK resp = MyDevice.CmdSetCommParams(0x74, 57600);
+if (resp == ResponseACK.AllIsOk)
+    Console.WriteLine("Ok");
+else
+    Console.WriteLine($"Error code is {resp}.");
+```
+#### Výstup: 
+> Configuration allowed  
 > Ok  

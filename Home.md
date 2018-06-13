@@ -1,7 +1,8 @@
 #### Nepřehlédněte: 
 * [Základní příklad použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
-* [Dokumentace funkcí knihovny Quido.NET](https://github.com/Papouchcom/quido.net/wiki/Dokumentace-funkc%C3%AD)  
-* [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Quido.NET můžete použít i pro komunikaci s jinými zařízeními.
+* [Funkce společné pro většinu zařízení](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Společné-funkce)
+* [Funkce pro I/O moduly Quido](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Quido)  
+* [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Quido.NET můžete použít i pro komunikaci s jinými zařízeními nebo pro využití funkcí, které nejsou v knihovně implementovány.
 
 ## Changelog - přehled důležitých změn
 #### 2018-06-12 ([commit](https://github.com/Papouchcom/quido.net/commit/85684830c032f56a2f34c84736328f49a46fa3cf))  

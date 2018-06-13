@@ -133,3 +133,23 @@ else
 #### Výstup: 
 > Configuration allowed  
 > Ok  
+
+## `CmdSetAddressBySerialNumber()` - nastavení adresy pomocí sériového čísla zařízení
+Instrukce umožňuje nastavit adresu podle unikátního sériového čísla zařízení. Tato instrukce je praktická v případě, že nadřazený systém nebo obsluha ztratí adresu zařízení, které je na stejné komunikační lince s dalšími zařízeními.  
+#### Deklarace:
+```c#
+public Boolean CmdSetAddressBySerialNumber(byte newaddr, UInt16 devicenumber, UInt16 serialnumber)
+```
+`newaddr` Nová adresa. Musí být z rozsahu 0 až 253.  
+`devicenumber` Typ zařízení. Kompletní S/N zařízení má tvar 1234/5678. Typ zařízení je číslo před lomítkem.  
+`serialnumber` Sériové číslo. Kompletní S/N zařízení má tvar 1234/5678. Sériové číslo je číslo za lomítkem.  
+#### Příklad:
+Nastavení adresy 0x33 do zařízení se S/N 1255/1234:  
+```c#
+if (MyDevice.CmdSetAddressBySerialNumber(0x33, 1255, 1234))
+    Console.WriteLine("Ok");
+else
+    Console.WriteLine("Error");
+```
+#### Výstup: 
+> Ok  

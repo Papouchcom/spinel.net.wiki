@@ -2,8 +2,8 @@
 (Komplexnější příklad aplikace v C# i VB.NET je k dispozici přímo v repozitáři v adresářích [QuidoDemo_CS.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_CS.NET) a [QuidoDemo_VB.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_VB.NET).)
 ```c#
 using Papouch.Communication;
-using Papouch.Spinel;
-using Papouch.Utils;
+using Papouch.Spinel.Spinel97;
+using System;
 using System.Windows;
 
 namespace QuidoApp
@@ -11,20 +11,20 @@ namespace QuidoApp
     public partial class MainWindow : Window
     {
         private ICommunicationInterface ci = null;
-        public Papouch.Spinel.Spinel97.Device.Quido.Quido quido = null;
+        public Papouch.Spinel.Spinel97.Device.Quido.Quido MyDevice;
 
         public MainWindow()
         {
             InitializeComponent();
 
             // Příklad pro Quido RS (se sériovým portem):
-            // ci = new CiSerialPort();
-            // ci.ConfigString = "provider=SERIAL_PORT;PortName=COM11;BaudRate=115200";
+            //ci = new CiSerialPort();
+            //ci.ConfigString = "provider=SERIAL_PORT;PortName=COM4;BaudRate=9600;";
 
             // Příklad pro Quido ETH na adrese 192.168.1.123 s datovým portem 10001:
             // Upozornění: Quido musí být v režimu TCP server!
             ci = new CiTcpClient();
-            ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.123;Port=10001";
+            ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.124;Port=10001;";
 
             if (!ci.Open(true))
             {
@@ -33,23 +33,23 @@ namespace QuidoApp
             }
 
             // 0xFE je univerzální adresa.
-            quido = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0xFE);
-            if (quido == null)
+            MyDevice = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0xFE);
+            if (MyDevice == null)
             {
-                MessageBox.Show("Quido se nepovedlo inicializovat!");
+                MessageBox.Show("Zařízení se nepovedlo inicializovat!");
                 Application.Current.Shutdown();
             }
         }
 
         private void OutputOn_Click(object sender, RoutedEventArgs e)
         {
-            if (!quido.CmdSetOutput(3, true))
+            if (!MyDevice.CmdSetOutput(3, true))
                 MessageBox.Show("Nedošlo k sepnutí výstupu 3");
         }
 
         private void OutputOff_Click(object sender, RoutedEventArgs e)
         {
-            if (!quido.CmdSetOutput(3, false))
+            if (!MyDevice.CmdSetOutput(3, false))
                 MessageBox.Show("Nedošlo k rozepnutí výstupu 3");
         }
 

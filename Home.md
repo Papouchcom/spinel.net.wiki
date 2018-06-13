@@ -6,7 +6,7 @@
 
 ## Changelog - přehled důležitých změn
 #### 2018-06-13 ([commit](https://github.com/Papouchcom/quido.net/commit/8ae6d9bc23ab244645e808cc5635c7b25299f320))  
-1. BugFix: Opraveno pořadí hodnot ve SpinelDeviceSN. Bylo prohozené typové a sériové číslo.
+1. BugFix: Opraveno pořadí hodnot ve `SpinelDeviceSN`. Bylo prohozené typové a sériové číslo.
 2. Přidány funkce pro adresování sériových zařízení, včetně funkce adresování pomocí sériového čísla.
 3. Přidána podpora pro RS485 teploměry TQS3 a TQS4 - instrukce pro měření teploty.
 

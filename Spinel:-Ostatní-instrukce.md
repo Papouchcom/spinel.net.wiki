@@ -1,8 +1,8 @@
-**Knihovnu Quido.NET je možné pohodlně použít pro komunikaci i s jinými zařízeními, která používají protokol Spinel** (formát 97). Níže uvedený příklad ukazuje, jak Quido.NET použít pro sestavení vlastní instrukce v protokolu Spinel a jak zpracovat odpověď. Příklad je předveden na instrukci **Měření teploty** (kód `0x51`), kterou umí i [I/O moduly Quido](https://www.papouch.com/cz/website/mainmenu/clanky/vyberte-si/io-pro-ethernet-usb-rs485-rs232/).  
+**Knihovnu je možné pohodlně použít pro komunikaci i s jinými zařízeními, která používají protokol Spinel** (formát 97). Níže uvedený příklad ukazuje, jak Quido.NET použít pro sestavení vlastní instrukce v protokolu Spinel a jak zpracovat odpověď. Příklad je předveden na instrukci **Měření teploty** (kód `0x51`), kterou umí [I/O moduly Quido](https://www.papouch.com/cz/website/mainmenu/clanky/vyberte-si/io-pro-ethernet-usb-rs485-rs232/).  
   
 Podrobný popis instrukcí, včetně funkčních kódů je v dokumentacích, které jsou volně dostupné u jednotlivých zařízení na [papouch.com](https://www.papouch.com).
   
-Níže uvedený příklady používá objekt `quido` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD).
+Níže uvedený příklady používá objekt `MyDevice` tak, jak je definován v _Základních příkladech použití_, které jsou uvedeny u jednotlivých zařízení ([příklad pro Quido zde](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Quido#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)).
 ## `SendAndReceive()` - vlastní instrukce protokolu Spinel
 ```c#
 byte inst = 0x51;       // Instrukční kód (INST) - měření teploty
@@ -11,7 +11,7 @@ string txt;
 
 PacketSpinel97 txPacket = new PacketSpinel97(inst, data);
 
-if (quido.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
+if (MyDevice.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
 {
     if (rxPacket.INST == (int)Papouch.Spinel.Spinel97.ResponseACK.AllIsOk) {
         // Data odpovědi převede na řetězec

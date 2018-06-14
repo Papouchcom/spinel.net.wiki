@@ -113,11 +113,12 @@ Bezprostředně před voláním této funkce musí být povolena konfugurace pom
 public ResponseACK CmdSetCommParams(byte newaddr, int newbaudrate)
 ```
 `newaddr` Nová adresa. Musí být z rozsahu 0 až 253.  
-`newbaudrate` Nová komunikační rychlost v Baudech. Musí být jednou ze standardních komunikačních rychlostí jak jsou uvedeny ve výčtu `Baudrates` (110, 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400 Bd). Pokud jde o jinou nestandardní rychlost, uveďte přímo kód rychlosti. Rychlosti použitelné pro konkrétní zařízení jsou uvedeny v jeho dokumentaci. Obecně se dá uvést, že většinou zařízení umí rychlosti od 4800 do 115200 Bd.  
+`newbaudrate` Nová komunikační rychlost v Baudech. Musí být jednou ze standardních komunikačních rychlostí jak jsou uvedeny v poli `MyDevice.Baudrates` (110, 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400 Bd). Pokud jde o jinou nestandardní rychlost, uveďte přímo kód rychlosti. Rychlosti použitelné pro konkrétní zařízení jsou uvedeny v jeho dokumentaci. Obecně se dá uvést, že většinou zařízení umí rychlosti od 4800 do 115200 Bd.  
 `ResponseACK` Výčet kódů Potvrzení dotazu (ACK). Byte ACK informuje nadřazené zařízení jak dopadlo zpracování přijaté instrukce.  
 #### Příklad:
 Před změnou adresy nebo komunikační rychlosti touto instrukcí je potřeba používat aktuální adresu zařízení a ne univerzální adresu (0xFE). Adresa 0x31 je definována v duchu ukázkového příkladu například takto:  
-`MyDevice = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0x31);`
+`MyDevice = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0x31);`  
+Příklad nastaví adresu 0x74 a rychlost 57 600 Bd.  
 ```c#
 if (MyDevice.CmdAllowConfiguration())
     Console.WriteLine("Configuration allowed");

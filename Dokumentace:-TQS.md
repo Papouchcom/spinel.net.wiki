@@ -3,7 +3,7 @@
 * [Dokumentace funkce měření teploty](#teploměr)
 
 #### Může se hodit: 
-* [Dokumentace společných funkcí prodokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i teploměry TQS
+* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i teploměry TQS
 * [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 
 # Základní příklad použití

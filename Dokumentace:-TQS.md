@@ -1,7 +1,78 @@
 #### Hlavní části této stránky:  
-* [Teploměr](#teploměr) - měření teploty
+* [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
+* [Dokumentace funkce měření teploty](#teploměr)
 
-Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+
+# Základní příklad použití
+Nejjednodušší příklad C# WPF aplikace s tlačítkem Měřit.  
+```c#
+using Papouch.Communication;
+using Papouch.Spinel.Spinel97;
+using System;
+using System.Windows;
+
+namespace TqsApp
+{
+    public partial class MainWindow : Window
+    {
+        private ICommunicationInterface ci;
+        public Papouch.Spinel.Spinel97.Device.Tqs.Tqs MyDevice;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            ci = new CiSerialPort();
+            ci.ConfigString = "provider=SERIAL_PORT;PortName=COM4;BaudRate=9600;";
+
+            if (!ci.Open(true))
+            {
+                MessageBox.Show("Spojení se nepodařilo otevřít!");
+                Application.Current.Shutdown();
+            }
+
+            // 0x31 je výchozí adresa z výroby
+            // 0xFE je univerzální adresa pokud je na lince jen jedno zařízení
+            MyDevice = new Papouch.Spinel.Spinel97.Device.Tqs.Tqs(ci, 0x31);
+            if (MyDevice == null)
+            {
+                MessageBox.Show("Zařízení se nepovedlo inicializovat!");
+                Application.Current.Shutdown();
+            }
+        }
+
+        private void Measure_Click(object sender, RoutedEventArgs e)
+        {
+            if (MyDevice.CmdGetTemperature(out float temp))
+                Temperature.Text = $"{temp:0.0} °C";
+            else
+                Temperature.Text = "error";
+        }
+
+    }
+}
+```
+...jednoduchý XAML s tlačítky: 
+```xaml
+<Window x:Class="TqsApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuidoApp"
+        mc:Ignorable="d"
+        Title="TqsApp" Height="120" Width="400" ResizeMode="NoResize">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="Temperature" Text="?" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="50" />
+        <Button Grid.Column="1" Content="Měřit" Margin="20" Click="Measure_Click"/>
+    </Grid>
+</Window>
+```
 
 # Teploměr
 ## `CmdGetTemperature()` - měření teploty

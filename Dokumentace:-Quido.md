@@ -1,10 +1,94 @@
 #### Hlavní části této stránky:  
+* [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)  
 * [Výstupy](#výstupy) - ovládání výstupů, apod.  
 * [Vstupy](#vstupy) - vstupy, čítače na vstupech  
 * [Automatické události](#ud%C3%A1losti-automatick%C3%A9-zpr%C3%A1vy-o-zm%C4%9Bn%C3%A1ch) - zpracování automatických zpráv o změnách na vstupech 
 * [Teploměr](#teploměr) - měření teploty
 
-Níže uvedené příklady používají objekt `MyDevice` tak, jak je definován v [Základním příkladu použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD). Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+#### Může se hodit: 
+* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i I/O moduly Quido
+* [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
+
+# Základní příklad použití
+Nejjednodušší příklad C# WPF aplikace s tlačítky Sepnout a Rozepnout, která ovládají relé 3 na Quidu s Ethernetovým rozhraním.  
+(Komplexnější příklad aplikace v C# i VB.NET je k dispozici přímo v repozitáři v adresářích [QuidoDemo_CS.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_CS.NET) a [QuidoDemo_VB.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_VB.NET).)
+```c#
+using Papouch.Communication;
+using Papouch.Spinel.Spinel97;
+using System;
+using System.Windows;
+
+namespace QuidoApp
+{
+    public partial class MainWindow : Window
+    {
+        private ICommunicationInterface ci;
+        public Papouch.Spinel.Spinel97.Device.Quido.Quido MyDevice;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            // Příklad pro Quido RS (se sériovým portem):
+            //ci = new CiSerialPort();
+            //ci.ConfigString = "provider=SERIAL_PORT;PortName=COM4;BaudRate=9600;";
+
+            // Příklad pro Quido ETH na adrese 192.168.1.124 s datovým portem 10001:
+            // Upozornění: Quido musí být v režimu TCP server!
+            ci = new CiTcpClient();
+            ci.ConfigString = "provider=TCP_CLIENT;Host=192.168.1.124;Port=10001;";
+
+            if (!ci.Open(true))
+            {
+                MessageBox.Show("Spojení se nepodařilo otevřít!");
+                Application.Current.Shutdown();
+            }
+
+            // 0x31 je výchozí adresa z výroby
+            // 0xFE je univerzální adresa pokud je na lince jen jedno zařízení
+            MyDevice = new Papouch.Spinel.Spinel97.Device.Quido.Quido(ci, 0xFE);
+            if (MyDevice == null)
+            {
+                MessageBox.Show("Zařízení se nepovedlo inicializovat!");
+                Application.Current.Shutdown();
+            }
+        }
+
+        private void OutputOn_Click(object sender, RoutedEventArgs e)
+        {
+            if (!MyDevice.CmdSetOutput(3, true))
+                MessageBox.Show("Nedošlo k sepnutí výstupu 3");
+        }
+
+        private void OutputOff_Click(object sender, RoutedEventArgs e)
+        {
+            if (!MyDevice.CmdSetOutput(3, false))
+                MessageBox.Show("Nedošlo k rozepnutí výstupu 3");
+        }
+
+    }
+}
+```
+...jednoduchý XAML s tlačítky: 
+```xaml
+<Window x:Class="QuidoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuidoApp"
+        mc:Ignorable="d"
+        Title="QuidoApp" Height="120" Width="300" ResizeMode="NoResize">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Button Grid.Column="0" Content="Sepnout" Margin="20" Click="OutputOn_Click" />
+        <Button Grid.Column="1" Content="Rozepnout" Margin="20" Click="OutputOff_Click"/>
+    </Grid>
+</Window>
+```
 
 # Výstupy  
 ## `CmdSetOutput()` - ovládání výstupů (relé)

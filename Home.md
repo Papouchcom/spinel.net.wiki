@@ -1,8 +1,7 @@
 #### Nepřehlédněte: 
-* [Základní příklad použití](https://github.com/Papouchcom/quido.net/wiki/Z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
-* [Funkce společné pro většinu zařízení](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Společné-funkce)
-* [Funkce pro I/O moduly Quido](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Quido)  
-* [Funkce pro teploměry TQS](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-TQS)  
+* [I/O moduly Quido](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Quido): dokumentace a příklad aplikace  
+* [Teploměry TQS](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-TQS): dokumentace a příklad aplikace  
+* [Společné funkce protokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Společné-funkce)
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Quido.NET můžete použít i pro komunikaci s jinými zařízeními nebo pro využití funkcí, které nejsou v knihovně implementovány.
 
 ## Changelog - přehled důležitých změn

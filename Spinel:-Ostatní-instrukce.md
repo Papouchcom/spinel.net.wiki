@@ -13,7 +13,8 @@ PacketSpinel97 txPacket = new PacketSpinel97(inst, data);
 
 if (MyDevice.SendAndReceive(ref txPacket, out PacketSpinel97 rxPacket))
 {
-    if (rxPacket.INST == (int)Papouch.Spinel.Spinel97.ResponseACK.AllIsOk) {
+    if (rxPacket.INST == (int)Papouch.Spinel.Spinel97.ResponseACK.AllIsOk) 
+    {
         // Data odpovědi převede na řetězec
         txt = BitConverter.ToString(rxPacket.SDATA);
         Console.WriteLine($"Response is Ok.\nHex DATA bytes: {txt}");

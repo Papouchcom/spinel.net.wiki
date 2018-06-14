@@ -55,7 +55,7 @@ namespace TqsApp
     }
 }
 ```
-...jednoduchý XAML s tlačítky: 
+...a definice jednoduchého rozhraní ve WPF: 
 ```xaml
 <Window x:Class="TqsApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"

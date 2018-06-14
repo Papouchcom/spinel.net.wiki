@@ -2,7 +2,9 @@
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
 * [Dokumentace funkce měření teploty](#teploměr)
 
-Funkce, které nejsou v knihovně implementovány můžete snadno sestavit pomocí [této funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce).  
+#### Může se hodit: 
+* [Dokumentace společných funkcí prodokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i teploměry TQS
+* [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 
 # Základní příklad použití
 Nejjednodušší příklad C# WPF aplikace s tlačítkem Měřit.  

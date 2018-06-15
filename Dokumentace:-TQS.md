@@ -46,10 +46,24 @@ namespace TqsApp
 
         private void Measure_Click(object sender, RoutedEventArgs e)
         {
-            if (MyDevice.CmdGetTemperature(out float temp))
-                Temperature.Text = $"{temp:0.0} °C";
-            else
-                Temperature.Text = "error";
+            ResponseACK resp = MyDevice.CmdGetTemperature(out float temp);
+            switch (resp)
+            {
+                // Vše je v pořádku, vypíšme teplotu
+                case ResponseACK.AllIsOk:
+                    Temperature.Text = $"{temp:0.0} °C";
+                    break;
+
+                // Pravděpodobně odpojený senzor nebo chyba senzoru
+                case ResponseACK.DeviceMalfunction:  
+                    Temperature.Text = "Chyba senzoru";
+                    break;
+
+                // Při jiné chybě se vypíše její kód
+                default:  
+                    Temperature.Text = resp.ToString(); 
+                    break;
+            }
         }
 
     }
@@ -80,19 +94,24 @@ namespace TqsApp
 ## `CmdGetTemperature()` - měření teploty
 #### Deklarace:
 ```c#
-public Boolean CmdGetTemperature(out float temp)
+public ResponseACK CmdGetTemperature(out float temp)
 ```
 `temp` Aktuálně naměřená teplota. Pokud z nějakého důvodu není aktuální teplota dostupná, vrací se konstanta `float.NaN`. Přesnost teploty je většinou 0,5 °C. Detailní informace o přesnosti jsou v dokumentaci zařízení.  
 #### Příklad:
 ```c#
-if (MyDevice.CmdGetTemperature(out float temp))
+ResponseACK resp = MyDevice.CmdGetTemperature(out float temp);
+switch (resp)
 {
-    Console.WriteLine($"Current temperature is {temp} °C");      // Výpis teploty bez zaokrouhlení
-    Console.WriteLine($"Current temperature is {temp:0.0} °C");  // Výpis teploty se zaokrouhlením na formát 0.0
-}
-else
-{
-    MessageBox.Show("Temperature is not available.");
+    case ResponseACK.AllIsOk:
+        Console.WriteLine($"Current temperature is {temp} °C");      // Výpis teploty bez zaokrouhlení
+        Console.WriteLine($"Current temperature is {temp:0.0} °C");  // Výpis teploty se zaokrouhlením na formát 0.0
+        break;
+    case ResponseACK.DeviceMalfunction:
+        Console.WriteLine("Sensor error");
+        break;
+    default:
+        Console.WriteLine(resp.ToString()); 
+        break;
 }
 ```
 #### Výstup: 

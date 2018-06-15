@@ -6,12 +6,12 @@
 * [Teploměr](#teploměr) - měření teploty
 
 #### Může se hodit: 
-* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/quido.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i I/O moduly Quido
-* [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/quido.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
+* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i I/O moduly Quido
+* [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 
 # Základní příklad použití
 Nejjednodušší příklad C# WPF aplikace s tlačítky Sepnout a Rozepnout, která ovládají relé 3 na Quidu s Ethernetovým rozhraním.  
-(Komplexnější příklad aplikace v C# i VB.NET je k dispozici přímo v repozitáři v adresářích [QuidoDemo_CS.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_CS.NET) a [QuidoDemo_VB.NET](https://github.com/Papouchcom/quido.net/tree/master/QuidoDemo_VB.NET).)
+(Komplexnější příklad aplikace v C# i VB.NET je k dispozici přímo v repozitáři v adresářích [QuidoDemo_CS.NET](https://github.com/Papouchcom/spinel.net/tree/master/QuidoDemo_CS.NET) a [QuidoDemo_VB.NET](https://github.com/Papouchcom/spinel.net/tree/master/QuidoDemo_VB.NET).)
 ```c#
 using Papouch.Communication;
 using Papouch.Spinel.Spinel97;

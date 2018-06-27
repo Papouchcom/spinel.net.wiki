@@ -6,6 +6,9 @@
 * Příklad jak [komunikovat v samostatném vlákně](https://github.com/Papouchcom/spinel.net/wiki/Jak-komunikovat-asynchronn%C4%9B%3F)
 
 ## Changelog - přehled důležitých změn
+#### 2018-06-27 ([commit](https://github.com/Papouchcom/spinel.net/commit/216c1e8f39f675d0bcf4413132f67ca45b7536ba))  
+1. Quido: Přidána funkce `CmdSetOutputs()` pro nastavení více výstupů najednou.
+
 #### 2018-06-13 ([commit](https://github.com/Papouchcom/spinel.net/commit/8ae6d9bc23ab244645e808cc5635c7b25299f320))  
 1. BugFix: Opraveno pořadí hodnot ve `SpinelDeviceSN`. Bylo prohozené typové a sériové číslo.
 2. Přidány funkce pro adresování sériových zařízení, včetně funkce adresování pomocí sériového čísla.

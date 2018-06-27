@@ -3,6 +3,7 @@
 * [Teploměry TQS](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-TQS): dokumentace a příklad aplikace  
 * [Společné funkce protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Společné-funkce)
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Spinel.NET můžete použít i pro komunikaci s jinými zařízeními nebo pro využití funkcí, které nejsou v knihovně implementovány.
+* Příklad jak [komunikovat v samostatném vlákně](https://github.com/Papouchcom/spinel.net/wiki/Jak-komunikovat-asynchronn%C4%9B%3F)
 
 ## Changelog - přehled důležitých změn
 #### 2018-06-13 ([commit](https://github.com/Papouchcom/spinel.net/commit/8ae6d9bc23ab244645e808cc5635c7b25299f320))  

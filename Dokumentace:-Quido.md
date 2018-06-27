@@ -94,14 +94,37 @@ namespace QuidoApp
 ## `CmdSetOutput()` - ovládání výstupů (relé)
 #### Deklarace:
 ```c#
-public bool CmdSetOutput(byte rele, bool value, byte timer = 0);
+public bool CmdSetOutput(byte outid, bool value, byte timer = 0);
 ```
-`rele` je číslo výstupu (číslováno od 1).  
+`outid` je číslo výstupu (číslováno od 1).  
 `value` je true/false pro sepnutí/rozepnutí výstupu.  
 `timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 1 až 255, které představuje nastavení na 0,5 až 127,5 sec. Pokud je zadána 0, časování není použito.  
 #### Příklad sepnutí výstupu OUT 3 na 5 sec:
 ```c#
 if (MyDevice.CmdSetOutput(3, true, 10)) 
+    Console.WriteLine("Ok");
+else
+    Console.WriteLine("Error");
+```
+
+## `CmdSetOutputs()` - ovládání více výstupů najednou
+Příkaz umožňuje trvalé nebo časově omezené nastavení jednoho nebo více výstupů najednou. Pořadí výstupů je libovolné, nesmí být adresován neexistující výstup.  
+#### Deklarace:
+```c#
+public bool CmdSetOutputs(List<OutputState> outs, byte timer = 0)
+```
+`outs` je list struktur se stavem jednotlivých výstupů.  
+`OutputState` je struktura definovaná jako `public OutputState(byte outid, bool outstate)`.  
+`value` je true/false pro sepnutí/rozepnutí výstupu.  
+`timer` je volitelný parametr pro časově omezené nastavení. Lze zadat číslo 1 až 255, které představuje nastavení na 0,5 až 127,5 sec. Pokud je zadána 0, časování není použito.  
+#### Příklad sepnutí výstupů OUT 1 a 4 a rozepnutí OUT 3 na 2 sec:
+```c#
+List<Quido.OutputState> outs = new List<Quido.OutputState>();
+outs.Add(new Quido.OutputState(1, true));
+outs.Add(new Quido.OutputState(3, false));
+outs.Add(new Quido.OutputState(4, true));
+
+if (MyDevice.CmdSetOutputs(outs))
     Console.WriteLine("Ok");
 else
     Console.WriteLine("Error");

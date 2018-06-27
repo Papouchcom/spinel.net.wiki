@@ -124,7 +124,7 @@ outs.Add(new Quido.OutputState(1, true));
 outs.Add(new Quido.OutputState(3, false));
 outs.Add(new Quido.OutputState(4, true));
 
-if (MyDevice.CmdSetOutputs(outs))
+if (MyDevice.CmdSetOutputs(outs, 4))
     Console.WriteLine("Ok");
 else
     Console.WriteLine("Error");

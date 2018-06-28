@@ -10,6 +10,7 @@ Zde uvádíme jednoduchý příklad jak příkazy do zařízení odesílat nezá
 1. Po stisku tlačítka `Measure` je v samostatném vlákně zavolána funkce `MeasureAsync`. (Všimněte si, že obsluha stisku tlačítka má v definici důležitý parametr `async`.) 
 2. Hlavní vlákno programu přeruší zpracování `Measure_Click` a pokračuje dále jinými činnostmi, které má na práci bez ohledu na to jak dlouho trvá funkce `MeasureAsync`.
 3. Po dokončení funkce `MeasureAsync` se hlavní vlákno vrátí do `Measure_Click` a pokračuje dále. To znamená, že do textového pole `Temperature` vypíše zjištěnou teplotu a poté do konzole vypíše text Ok.  
+
 (Pozor, že v programu musíte zajistit, že nebudete posílat další příkaz, dokud nedorazí odpověď na předchozí.)
 
 ```c#

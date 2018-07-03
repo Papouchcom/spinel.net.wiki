@@ -3,6 +3,7 @@
 * [Dokumentace funkcí](#funkce)
 
 #### Může se hodit: 
+* Odkazy na papouch.com: [THT2](https://www.papouch.com/cz/shop/product/tht2-vlhkomer-teplomer-rs485/), [THT2I](https://www.papouch.com/cz/shop/product/tht2-i-interierovy-vlhkomer-teplomer-rs485/), [TH2E](https://www.papouch.com/cz/shop/product/th2e-ethernetovy-teplomer-s-vlhkomerem/)  
 * [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i senzory THT2 a TH2E
 * [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 

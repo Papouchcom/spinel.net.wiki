@@ -106,7 +106,7 @@ Provede jeden odměr aktuálních hodnot ze senzoru.
 ```c#
 public ResponseACK CmdGetMeasure(out MeasuredValues values)
 ```
-`values` Třída `MeasuredValues` se statusy a hodnotami jednotlivých veličin.  
+`values` Třída [`MeasuredValues`](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace%3A-THT2%2C-TH2E/_edit#measuredvalues---t%C5%99%C3%ADda-s-nam%C4%9B%C5%99en%C3%BDmi-hodnotami) se statusy a hodnotami jednotlivých veličin.  
 #### Příklad:
 ```c#
 ResponseACK MeasureAck = MyDevice.CmdGetMeasure(out Tht2Th2e.MeasuredValues values);
@@ -151,7 +151,7 @@ Vrací typ připojeného senzoru. (Nejedná se o autodetekci typu aktuálně př
 ```c#
 public ResponseACK CmdGetSensorType(out SensorType sensor)
 ```
-`sensor` Typ senzou, který byl detekován při zapnutí. Výčet možností: None, TH15, DS, TH3X, TMP, Other
+`sensor` Typ senzoru, který byl detekován při zapnutí. Výčet možností: None, TH15, DS, TH3X, TMP, Other
 #### Příklad:
 ```c#
 if (MyDevice.CmdGetSensorType(out Tht2Th2e.SensorType sensor) == ResponseACK.AllIsOk)
@@ -161,3 +161,35 @@ else
 ```
 #### Výstup: 
 > TH3X  
+
+# Deklarace
+Zjednodušené přehledy výčtů, případně dalších datových typů deklarovaných v knihovně pro toto zřízení.
+## `MeasuredValues` - třída s naměřenými hodnotami
+Třída obsahující statusy a naměřené hodnoty všech veličin. Tuto třídu vrací funkce měření `CmdGetMeasure()`.  
+#### Deklarace:
+```c#
+public class MeasuredValues
+{
+    public FlagsStatus TemperatureStatus;
+    public float Temperature;
+    public FlagsStatus HumidityStatus;
+    public float Humidity;
+    public FlagsStatus DewPointStatus;
+    public float DewPoint;
+}
+```
+
+## `FlagsStatus` - výčet možných stavů veličin
+Každá z veličin v `MeasuredValues` je popsána proměnnou Status, která může mít nahozený některý z následujících flagů, podle stavu a velikosti měřené hodnoty.  
+#### Deklarace:
+```c#
+public enum FlagsStatus : byte
+{
+    None,
+    UnderLimit,    // Hodnota je pod uživatelsky nastaveným limitem
+    OverLimit,     // Hodnota je nad uživatelsky nastaveným limitem
+    UnderFlow,     // Hodnota je pod dolní hranicí měřitelného rozsahu
+    OverFlow,      // Hodnota je nad horní hranicí měřitelného rozsahu
+    Valid          // Hodnota je platná
+}
+```

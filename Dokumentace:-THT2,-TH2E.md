@@ -180,7 +180,7 @@ public class MeasuredValues
 ```
 
 ## `FlagsStatus` - výčet možných stavů veličin
-Každá z veličin v `MeasuredValues` je popsána proměnnou Status, která může mít nahozený některý z následujících flagů, podle stavu a velikosti měřené hodnoty.  
+Každá z veličin v `MeasuredValues` je popsána proměnnou Status, která může mít nahozený některý z následujících flagů (jeden nebo více), podle stavu a velikosti měřené hodnoty.  
 #### Deklarace:
 ```c#
 public enum FlagsStatus : byte

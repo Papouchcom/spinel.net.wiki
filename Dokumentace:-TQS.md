@@ -3,6 +3,7 @@
 * [Dokumentace funkce měření teploty](#teploměr)
 
 #### Může se hodit: 
+* Odkazy na papouch.com: [TQS3O](https://www.papouch.com/cz/shop/product/tqs3-o-venkovni-teplomer-s-rs485/) (venkovní), [TQS3I](https://www.papouch.com/cz/shop/product/tqs3-i-interierovy-teplomer-s-rs485/) (interiérové), [TQS3P](https://www.papouch.com/cz/shop/product/tqs3-p-prilozny-teplomer-na-trubku-s-rs485/) (na trubku), [TQS3M](https://www.papouch.com/cz/shop/product/tqs3-m-teplomer-s-rs485-a-s-cidlem-na-kabelu/) (s čidlem na kabelu), [TQS3E](https://www.papouch.com/cz/shop/product/tqs3-e-elektronika-teplomeru-s-rs485/) (samotná elektronika)
 * [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i teploměry TQS
 * [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 

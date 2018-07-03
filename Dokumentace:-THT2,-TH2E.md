@@ -106,7 +106,7 @@ Provede jeden odměr aktuálních hodnot ze senzoru.
 ```c#
 public ResponseACK CmdGetMeasure(out MeasuredValues values)
 ```
-`values` Třída [`MeasuredValues`](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace%3A-THT2%2C-TH2E/_edit#measuredvalues---t%C5%99%C3%ADda-s-nam%C4%9B%C5%99en%C3%BDmi-hodnotami) se statusy a hodnotami jednotlivých veličin.  
+`values` Třída [`MeasuredValues`](#measuredvalues---t%C5%99%C3%ADda-s-nam%C4%9B%C5%99en%C3%BDmi-hodnotami) se statusy a hodnotami jednotlivých veličin.  
 #### Příklad:
 ```c#
 ResponseACK MeasureAck = MyDevice.CmdGetMeasure(out Tht2Th2e.MeasuredValues values);

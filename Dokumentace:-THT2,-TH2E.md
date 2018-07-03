@@ -100,6 +100,51 @@ namespace TestApp
 ```
 
 # Funkce
+## `CmdGetMeasure()` - měření
+Provede jeden odměr aktuálních hodnot ze senzoru.
+#### Deklarace:
+```c#
+public ResponseACK CmdGetMeasure(out MeasuredValues values)
+```
+`values` Třída `MeasuredValues` se statusy a hodnotami jednotlivých veličin.  
+#### Příklad:
+```c#
+ResponseACK MeasureAck = MyDevice.CmdGetMeasure(out Tht2Th2e.MeasuredValues values);
+string output = "";
+if (MeasureAck == ResponseACK.AllIsOk)
+{
+    output += $"Statusy teploty: {values.TemperatureStatus} \n";
+    if (values.TemperatureStatus.HasFlag(Tht2Th2e.FlagsStatus.Valid))
+        output += $"Teplota: {values.Temperature:0.0} ° \n";
+
+    output += $"Statusy vlhkosti: {values.HumidityStatus} \n";
+    if (values.HumidityStatus.HasFlag(Tht2Th2e.FlagsStatus.Valid))
+        output += $"Vlhkost: {values.Humidity:0.0} % \n";
+
+    output += $"Statusy rosného bodu: {values.DewPointStatus} \n";
+    if (values.DewPointStatus.HasFlag(Tht2Th2e.FlagsStatus.Valid))
+        output += $"Rosný bod: {values.DewPoint:0.0} ° \n";
+}
+else
+    output += $"Chyba: {MeasureAck}";
+
+Console.WriteLine(output.Trim());
+```
+#### Výstup pro senzor TH3X (měří teplotu, vlhkost a rosný bod): 
+> Statusy teploty: Valid  
+> Teplota: 23,9 °  
+> Statusy vlhkosti: Valid  
+> Vlhkost: 30,4 %  
+> Statusy rosného bodu: Valid  
+> Rosný bod: 5,5 °  
+#### Výstup pro senzor DS (měří jen teplotu): 
+> Statusy teploty: Valid, UnderLimit  
+> Teplota: 24,1 °  
+> Statusy vlhkosti: None  
+> Statusy rosného bodu: None  
+#### Pokud je odpojený senzor:  
+> Chyba: DeviceMalfunction  
+
 ## `CmdGetSensorType()` - zjištění typu připojeného senzoru
 Vrací typ připojeného senzoru. (Nejedná se o autodetekci typu aktuálně připojeného senzoru. Typ senzoru se detekuje jen při zapnutí, resp. po resetu.)
 #### Deklarace:

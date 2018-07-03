@@ -1,11 +1,15 @@
 #### Nepřehlédněte: 
 * [I/O moduly Quido](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Quido): dokumentace a příklad aplikace  
+* [Senzory THT2 a TH2E](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-THT2,-TH2E): dokumentace a příklad aplikace  
 * [Teploměry TQS](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-TQS): dokumentace a příklad aplikace  
 * [Společné funkce protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Společné-funkce)
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Spinel.NET můžete použít i pro komunikaci s jinými zařízeními nebo pro využití funkcí, které nejsou v knihovně implementovány.
 * Příklad jak [komunikovat v samostatném vlákně](https://github.com/Papouchcom/spinel.net/wiki/Jak-komunikovat-asynchronn%C4%9B%3F)
 
 ## Changelog - přehled důležitých změn
+#### 2018-07-03 ([commit](https://github.com/Papouchcom/spinel.net/commit/f79074e6cff7bac02d18023711f73503bf9fa94f))  
+1. Přidána podpora pro senzory měřicí teplotu, vlhkost a rosný bod THT2 (s RS485) a TH2E (s ethernetem). Instrukce pro měření a zjištění typu senzoru.
+
 #### 2018-06-27 ([commit](https://github.com/Papouchcom/spinel.net/commit/216c1e8f39f675d0bcf4413132f67ca45b7536ba))  
 1. Quido: Přidána funkce `CmdSetOutputs()` pro nastavení více výstupů najednou.
 

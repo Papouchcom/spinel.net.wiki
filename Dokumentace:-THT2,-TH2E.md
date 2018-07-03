@@ -1,6 +1,6 @@
 #### Hlavní části této stránky:  
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
-* [Dokumentace funkcí](#teploměr)
+* [Dokumentace funkcí](#funkce)
 
 #### Může se hodit: 
 * [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i senzory THT2 a TH2E
@@ -98,3 +98,21 @@ namespace TestApp
     </Grid>
 </Window>
 ```
+
+# Funkce
+## `CmdGetSensorType()` - zjištění typu připojeného senzoru
+Vrací typ připojeného senzoru. (Nejedná se o autodetekci typu aktuálně připojeného senzoru. Typ senzoru se detekuje jen při zapnutí, resp. po resetu.)
+#### Deklarace:
+```c#
+public ResponseACK CmdGetSensorType(out SensorType sensor)
+```
+`sensor` Typ senzou, který byl detekován při zapnutí. Výčet možností: None, TH15, DS, TH3X, TMP, Other
+#### Příklad:
+```c#
+if (MyDevice.CmdGetSensorType(out Tht2Th2e.SensorType sensor) == ResponseACK.AllIsOk)
+    Console.WriteLine(sensor.ToString());
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> TH3X  

@@ -151,7 +151,7 @@ Vrací typ připojeného senzoru. (Nejedná se o autodetekci typu aktuálně př
 ```c#
 public ResponseACK CmdGetSensorType(out SensorType sensor)
 ```
-`sensor` Typ senzoru, který byl detekován při zapnutí. Výčet možností: None, TH15, DS, TH3X, TMP, Other
+`sensor` Typ senzoru, který byl detekován při zapnutí. Jeden z výčtu [`SensorType`](#sensortype---v%C3%BD%C4%8Det-mo%C5%BEn%C3%BDch-typ%C5%AF-senzoru).
 #### Příklad:
 ```c#
 if (MyDevice.CmdGetSensorType(out Tht2Th2e.SensorType sensor) == ResponseACK.AllIsOk)
@@ -191,5 +191,19 @@ public enum FlagsStatus : byte
     UnderFlow,     // Hodnota je pod dolní hranicí měřitelného rozsahu
     OverFlow,      // Hodnota je nad horní hranicí měřitelného rozsahu
     Valid          // Hodnota je platná
+}
+``` 
+
+## `SensorType` - výčet možných typů senzoru
+#### Deklarace:
+```c#
+public enum SensorType : byte
+{
+    None,
+    TH15,   // teplota, vlhkost, rosný bod
+    DS,     // teplota
+    TH3X,   // teplota, vlhkost, rosný bod
+    TMP,    // teplota
+    Other   // neznámý typ
 }
 ```

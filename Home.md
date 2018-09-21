@@ -7,6 +7,9 @@
 * Příklad jak [komunikovat v samostatném vlákně](https://github.com/Papouchcom/spinel.net/wiki/Jak-komunikovat-asynchronn%C4%9B)
 
 ## Changelog - přehled důležitých změn
+#### 2018-09-21 ([commit](https://github.com/Papouchcom/spinel.net/commit/fe49ba79c2b3b873d32b9999f010a362b8e56c30))  
+1. Přidána podpora pro novou generaci segmentových displejů TDS (TDS101-4, TDS101-6, TDS57-4, TDS57-6).
+
 #### 2018-07-03 ([commit](https://github.com/Papouchcom/spinel.net/commit/f79074e6cff7bac02d18023711f73503bf9fa94f))  
 1. Přidána podpora pro senzory měřicí teplotu, vlhkost a rosný bod THT2 (s RS485) a TH2E (s ethernetem). Instrukce pro měření a zjištění typu senzoru.
 

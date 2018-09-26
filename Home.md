@@ -2,6 +2,7 @@
 * [I/O moduly Quido](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Quido): dokumentace a příklad aplikace  
 * [Senzory THT2 a TH2E](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-THT2,-TH2E): dokumentace a příklad aplikace  
 * [Teploměry TQS](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-TQS): dokumentace a příklad aplikace  
+* [Displeje TDS](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-TDS): dokumentace a příklad aplikace  
 * [Společné funkce protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Společné-funkce)
 * [Spinel: Vlastní instrukce](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce) - knihovnu Spinel.NET můžete použít i pro komunikaci s jinými zařízeními nebo pro využití funkcí, které nejsou v knihovně implementovány.
 * Příklad jak [komunikovat v samostatném vlákně](https://github.com/Papouchcom/spinel.net/wiki/Jak-komunikovat-asynchronn%C4%9B)

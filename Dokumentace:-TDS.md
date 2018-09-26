@@ -271,7 +271,7 @@ else
 > ok  
 
 ## `CmdGetDateTime()` - čtení interních hodin
-Příkaz zjistí nastavený datum a čas z interního obvodu reálného času (RTC).
+Příkaz zjistí datum a čas z interního obvodu reálného času (RTC).
 #### Deklarace:
 ```c#
 public bool CmdGetDateTime(out DateTime date)
@@ -286,6 +286,43 @@ else
 ```
 #### Výstup: 
 > Current date and time: 26.9.2018 13:59:37  
+
+
+# Vstupy a teploměr
+## `CmdGetInputs()` - čtení stavu vstupů
+Zjistí aktuální a předchozí stav digitálních vstupů displeje.
+#### Deklarace:
+```c#
+public bool CmdGetInputs(out byte[] inputs)
+```
+`inputs` Pole 4 bytů se stavem vstupů. MSB je IN1. V každém bajtu je LSb (bit 0) aktuální stav vstupu. Bit 1 je v jedničce pokud byla od posledního čtení zaznamenána na vstupu úroveň 1 (stisk tlačítka).  
+#### Příklad:
+```c#
+if (MyDevice.CmdGetInputs(out byte[] inputs))
+    Console.WriteLine($"{BitConverter.ToString(inputs)}");
+else
+    Console.WriteLine("error");
+```
+#### Výstup - IN1 byl od posledního čtení sepnutý, IN2 je sepnutý: 
+> 02-01-00-00  
+
+## `CmdGetTemperature()` - měření teploty
+Zjistí aktuálně naměřenou teplotu. (Jde o odpojitelný externí teplotní senzor na kabelu.)
+#### Deklarace:
+```c#
+public ResponseACK CmdGetTemperature(out float temp)
+```
+`temp` aktuální teplota ve stupních Celsia  
+#### Příklad:
+```c#
+if (MyDevice.CmdGetTemperature(out float temp) == ResponseACK.AllIsOk)
+    Console.WriteLine($"{temp:0.0} °C");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> 25,9 °C  
+
 
 # Deklarace
 Zjednodušené přehledy výčtů, případně dalších datových typů deklarovaných v knihovně pro toto zřízení.

@@ -155,7 +155,7 @@ public bool CmdSetDataBin(byte[] data)
 
 #### Příklad 1:
 ```c#
-// Příklad rozsvítí dvě pomlčky na prostředních dvou znakovkách 6-místného displeje a červenou kontrolku vlevo před displjem
+// Příklad rozsvítí dvě pomlčky na prostředních dvou znakovkách 6-místného displeje a červenou kontrolku vlevo před displejem
 byte[] data = { 0b0000_010, 0, 0, (byte)Tds.SevenSeg.g, (byte)Tds.SevenSeg.g, 0, 0 };
 
 if (MyDevice.CmdSetDataBin(data))
@@ -171,6 +171,42 @@ else
 byte[] data = { 0b0011_1100, (byte)Tds.SevenSeg.e + (byte)Tds.SevenSeg.f + (byte)Tds.SevenSeg.d + (byte)Tds.SevenSeg.a, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.b + (byte)Tds.SevenSeg.c + (byte)Tds.SevenSeg.d + (byte)Tds.SevenSeg.dp };
 
 if (MyDevice.CmdSetDataBin(data))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+
+## `CmdSetBrightnessManual()` - nastavení jasu - manuálně
+Manuální nastavení jasu displeje. (Manuální nastavení jasu nemá vliv, pokud je aktivováno automatické řízení jasu.)
+#### Deklarace:
+```c#
+public bool CmdSetBrightnessManual(byte brightness)
+```
+`brightness` jas displeje jako číslo z rozsahu 0 až 36.  
+#### Příklad:
+```c#
+if (MyDevice.CmdSetBrightnessManual(10))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+
+## `CmdSetBrightnessAuto()` - nastavení jasu - automaticky
+Automatické nastavení jasu displeje podle údaje ze senzoru osvětlení.
+#### Deklarace:
+```c#
+public bool CmdSetBrightnessAuto(bool enable, byte min, byte max)
+```
+`enable` true = automatické nastavení jasu zapnuto.  
+`min` minimální jas na který může automatika jít (rozsah 6-36).  
+`max` maximální jas na který může automatika jít (rozsah 6-36).  
+#### Příklad:
+```c#
+if (MyDevice.CmdSetBrightnessAuto(true, 6, 20))
     Console.WriteLine("ok");
 else
     Console.WriteLine("error");

@@ -233,3 +233,20 @@ public enum SevenSeg : byte
     dp = 128
 }
 ``` 
+
+## `SetFlags` - přepínače pro konfiguraci zobrazení
+Výčet jednotlivých možností pro konfiguraci zobrazení, režimu vnitřních hodin a zobrazení automatických informací.  
+#### Deklarace:
+```c#
+public enum SetFlags : UInt16
+{
+    AutoSummerTime = 1,  // Automatické přepínaní na letní čas
+    ShowAutoOnPowerUp = 4,  // Zobrazit automtické informace po zapnutí napájení
+    ShowAutoAfterTimeout = 8,  // Po vypršení platnosti dat zobrazit automatické informace
+    HoursMode12 = 16,  // Hodiny zobrazovat jako 0 až 12 hod.
+    ShowMonthFirst = 32,  // Při zobrazení data používat formrát mm.dd.
+    ShowTimeInAutoItems = 256,  // Do automatických informací zahrnout čas
+    ShowDateInAutoItems = 512,  // Do automatických informací zahrnout datum
+    ShowTemperatureInAutoItems = 1024    // Do automatických informací zahrnout teplotu
+}
+``` 

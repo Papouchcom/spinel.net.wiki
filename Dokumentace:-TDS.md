@@ -252,6 +252,41 @@ else
 #### Výstup: 
 > ok  
 
+# Datum a čas
+## `CmdSetDateTime()` - nastavení interních hodin
+Příkaz nastaví datum a čas v interním obvodu reálného času (RTC).
+#### Deklarace:
+```c#
+public bool CmdSetDateTime(DateTime date)
+```
+`date` datum a čas k nastavení (nepovinný parametr). Pokud parametr není uveden, nastaví se datum a čas podle systémových hodin Windows.  
+#### Příklad:
+```c#
+if (MyDevice.CmdSetDateTime())
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+
+## `CmdGetDateTime()` - čtení interních hodin
+Příkaz zjistí nastavený datum a čas z interního obvodu reálného času (RTC).
+#### Deklarace:
+```c#
+public bool CmdGetDateTime(out DateTime date)
+```
+`date` datum a čas z interních hodin.  
+#### Příklad:
+```c#
+if (MyDevice.CmdGetDateTime(out DateTime date))
+    Console.WriteLine($"Current date and time: {date}");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> Current date and time: 26.9.2018 13:59:37  
+
 # Deklarace
 Zjednodušené přehledy výčtů, případně dalších datových typů deklarovaných v knihovně pro toto zřízení.
 ## `SevenSeg` - pojmenovává jednotlivé segmenty

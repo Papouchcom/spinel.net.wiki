@@ -2,11 +2,11 @@
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
 
 #### Může se hodit: 
-* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i senzory THT2 a TH2E
+* [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i displeje TDS
 * [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 
 # Základní příklad použití
-Nejjednodušší příklad C# WPF aplikace s TextBoxem a tlačítkem Zobrazit.  
+Nejjednodušší příklad pro 6-místný displej. C# WPF aplikace s TextBoxem a tlačítkem Zobrazit.  
 ```c#
 using Papouch.Communication;
 using Papouch.Spinel.Spinel97;
@@ -24,7 +24,6 @@ namespace TestApp
         public MainWindow()
         {
             InitializeComponent();
-
 
             // Příklad pro TDS ("sériový port" RS485):
             ci = new CiSerialPort();

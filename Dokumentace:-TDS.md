@@ -1,3 +1,5 @@
+Funkce jsou určeny pro displeje TDS57-4, TDS57-6, TDS101-4 a TDS101-6.
+
 #### Hlavní části této stránky:  
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
 * [Dokumentace funkcí](#funkce)

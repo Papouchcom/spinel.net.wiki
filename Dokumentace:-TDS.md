@@ -142,3 +142,58 @@ else
 ```
 #### Výstup: 
 > ok  
+
+## `CmdSetDataBin()` - zobrazení binárních dat
+Zobrazení dat na displeji - vstupem jsou binární data. Je tak možné ovládat jednotlivé segmenty.
+#### Deklarace:
+```c#
+public bool CmdSetDataBin(byte[] data)
+```
+`data` Binární data k zobrazení. První byte jsou kontrolky, další byty představují jednotlivé segmenty. Délka pole tedy musí být buď 1 (jen byte se stavem kontrolek) nebo počet segmentovek + 1 (kontrolky + hodnoty na segmentovky).  
+`data[0]` Byte ovládající kontrolky kolem displeje (dvojtečky a tečky mezi segmentovkami + dvojici kontrolek před první znakovkou). Každá kontrolka má svůj bit - pořadí je popsáno v dokumentaci.  
+`data[1]` Byte jehož bity představují jednotlivé segmenty na znakovce nejvíce vlevo. Nejnižší bit (LSb) představuje segment a. Pro výběr jednotlivých segmentů lze využít výčet [`SevenSeg`](#sevenseg---pojmenov%C3%A1v%C3%A1-jednotliv%C3%A9-segmenty).  
+
+#### Příklad 1:
+```c#
+// Příklad rozsvítí dvě pomlčky na prostředních dvou znakovkách 6-místného displeje a červenou kontrolku vlevo před displjem
+byte[] data = { 0b0000_010, 0, 0, (byte)Tds.SevenSeg.g, (byte)Tds.SevenSeg.g, 0, 0 };
+
+if (MyDevice.CmdSetDataBin(data))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+#### Příklad 2:
+```c#
+// Příklad rozsvítí všechny okrajové segmanty na 6-místném displeji + obě dvojtečky. 
+byte[] data = { 0b0011_1100, (byte)Tds.SevenSeg.e + (byte)Tds.SevenSeg.f + (byte)Tds.SevenSeg.d + (byte)Tds.SevenSeg.a, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.d, (byte)Tds.SevenSeg.a + (byte)Tds.SevenSeg.b + (byte)Tds.SevenSeg.c + (byte)Tds.SevenSeg.d + (byte)Tds.SevenSeg.dp };
+
+if (MyDevice.CmdSetDataBin(data))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+
+
+# Deklarace
+Zjednodušené přehledy výčtů, případně dalších datových typů deklarovaných v knihovně pro toto zřízení.
+## `SevenSeg` - pojmenovává jednotlivé segmenty
+Výčet jednotlivých segmentů na jedné znakovce displeje.  
+#### Deklarace:
+```c#
+public enum SevenSeg : byte
+{
+    a = 1,
+    b = 2,
+    c = 4,
+    d = 8,
+    e = 16,
+    f = 32,
+    g = 64,
+    dp = 128
+}
+``` 

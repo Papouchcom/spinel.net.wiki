@@ -215,6 +215,26 @@ else
 #### Výstup: 
 > ok  
 
+## `CmdSetFlags()` - nastavení parametrů času a zobrazení
+Příkaz nastavuje parametry času jako automatická změna letního/zimního času, časový posun a způsob zobrazení automatických informací (čas, datum, teplota) na displeji.
+#### Deklarace:
+```c#
+public bool CmdSetFlags(UInt16 flags, UInt16 offset, UInt16 zone = 0)
+```
+`flags` přepínače [`SetFlags`](#setflags---p%C5%99ep%C3%ADna%C4%8De-pro-konfiguraci-zobrazen%C3%AD), které určují režim zobrazení data, času, teploty, apod.  
+`offset` posun oproti UTC v minutách (jen pro Ethernetové varianty).  
+#### Příklad:
+```c#
+// Příklad nastaví automatické přepínání na letní čas a automatické zobrazení data, času a teploty po vypršení platnosti dat i po zapnutí zařízení
+UInt16 flags = (ushort)(Tds.SetFlags.AutoSummerTime | Tds.SetFlags.ShowAutoAfterTimeout | Tds.SetFlags.ShowAutoOnPowerUp | Tds.SetFlags.ShowTimeInAutoItems | Tds.SetFlags.ShowDateInAutoItems | Tds.SetFlags.ShowTemperatureInAutoItems);
+if (MyDevice.CmdSetFlags(flags, 60))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
+
 ## `CmdSetDataValidity()` - nastavení doby platnosti dat
 Nastaví délku platnosti zobrazených dat. Po vypršení této doby se na displeji zobrazí pomlčky nebo automatické informace (datum/čas/teplota dle nastavení).
 #### Deklarace:

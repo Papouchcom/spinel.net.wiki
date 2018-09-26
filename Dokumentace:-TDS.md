@@ -98,3 +98,47 @@ namespace TestApp
     </Grid>
 </Window>
 ```
+
+# Funkce
+## `CmdGetHwInfo()` - zjištění typu hardwaru
+Zjistí počet segmentovek, vstupů a teplotních senzorů, osazených na displeji.
+#### Deklarace:
+```c#
+public bool CmdGetHwInfo(out int SegCount, out int InCount, out int SnsCount)
+```
+`SegCount` počet segmentovek displeje (většinou 4 nebo 6).  
+`InCount` počet digitálních vstupů displeje (většinou 4).  
+`SnsCount` počet vstupů pro externí teplotní senzor (většinou 1).  
+#### Příklad:
+```c#
+if (MyDevice.CmdGetHwInfo(out int SegCount, out int InCount, out int SnsCount))
+{
+    Console.WriteLine($"Počet segmentovek: {SegCount}");
+    Console.WriteLine($"Počet vstupů: {InCount}");
+    Console.WriteLine($"Počet vstupů pro teplotní senzor: {SnsCount}");
+}
+else
+    Console.WriteLine("error");
+```
+#### Výstup pro diplej TDS57-6: 
+> Počet segmentovek: 6  
+> Počet vstupů: 4  
+> Počet vstupů pro teplotní senzor: 1  
+
+## `CmdSetDataAscii()` - zobrazení řetězce
+Zobrazení dat na displeji - vstupem je string.
+#### Deklarace:
+```c#
+public bool CmdSetDataAscii(string ascii)
+```
+`ascii` řetězec dat k zobrazení na displeji. 5 znaků pro čtyřmístný displej, 8 znaků pro šestimístný. Formátování řetězce je popsáno v dokumentaci displeje.  
+#### Příklad:
+```c#
+// Zobrazení řetězce 12:34.56 na 6-místném displeji
+if (MyDevice.CmdSetDataAscii("123456:."))
+    Console.WriteLine($"ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  

@@ -1,5 +1,6 @@
 #### Hlavní části této stránky:  
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
+* [Dokumentace funkcí](#funkce)
 
 #### Může se hodit: 
 * [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i displeje TDS
@@ -214,6 +215,22 @@ else
 #### Výstup: 
 > ok  
 
+## `CmdSetDataValidity()` - nastavení doby platnosti dat
+Nastaví délku platnosti zobrazených dat. Po vypršení této doby se na displeji zobrazí pomlčky nebo automatické informace (datum/čas/teplota dle nastavení).
+#### Deklarace:
+```c#
+public bool CmdSetDataValidity(UInt16 sec)
+```
+`sec` doba platnosti v sekundách z rozsahu 0 až 65535. Pokud je zadána 0, je hodnota zobrazená trvale.  
+#### Příklad:
+```c#
+if (MyDevice.CmdSetDataValidity(120))
+    Console.WriteLine("ok");
+else
+    Console.WriteLine("error");
+```
+#### Výstup: 
+> ok  
 
 # Deklarace
 Zjednodušené přehledy výčtů, případně dalších datových typů deklarovaných v knihovně pro toto zřízení.

@@ -344,7 +344,7 @@ public enum SevenSeg : byte
 ``` 
 
 ## `SetFlags` - přepínače pro konfiguraci zobrazení
-Výčet jednotlivých možností pro konfiguraci zobrazení, režimu vnitřních hodin a zobrazení automatických informací.  
+Výčet jednotlivých možností pro konfiguraci zobrazení, režimu vnitřních hodin a zobrazení automatických informací. (Pro funkci [`CmdSetFlags`](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-TDS#cmdsetflags---nastaven%C3%AD-parametr%C5%AF-%C4%8Dasu-a-zobrazen%C3%AD).)  
 #### Deklarace:
 ```c#
 public enum SetFlags : UInt16

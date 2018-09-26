@@ -236,7 +236,7 @@ else
 > ok  
 
 ## `CmdSetDataValidity()` - nastavení doby platnosti dat
-Příkaz zobrazí na displeji datum, čas nebo teplotu podle [`CmdSetFlags`](#cmdsetflags---nastaven%C3%AD-parametr%C5%AF-%C4%8Dasu-a-zobrazen%C3%AD). (Pokud je během automatického zobrazení dat zadána nějaká hodnota k zobrazení, je automatické zobrazení pozastaveno a dojde k zobrazení požadované hodnoty. Po vypršení doby její platnosti jsou opět zobrazovány automatické informace. Pokud zadaná hodnota nemá uvedenou dobu platnosti, znamená to, že hodnota má být zobrazena trvale. V takové situaci lze obnovit zobrazení automatických informací právě touto funkcí.)
+Příkaz zobrazí na displeji datum, čas nebo teplotu podle [`CmdSetFlags`](#cmdsetflags---nastaven%C3%AD-parametr%C5%AF-%C4%8Dasu-a-zobrazen%C3%AD). (Pokud je během automatického zobrazení dat zadána nějaká hodnota k zobrazení, je automatické zobrazení pozastaveno a dojde k zobrazení požadované hodnoty. Po vypršení doby její platnosti jsou opět zobrazovány automatické informace. Pokud zadaná hodnota nemá uvedenou dobu platnosti, znamená to, že hodnota má být zobrazena trvale. V takové situaci lze obnovit zobrazení automatických informací právě touto funkcí `CmdSetDataValidity`.)
 #### Deklarace:
 ```c#
 public bool CmdSetDataValidity(UInt16 sec)

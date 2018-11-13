@@ -56,24 +56,8 @@ namespace TestApp
         private void Show_Click(object sender, RoutedEventArgs e)
         {
 
-            if (MyDevice.CmdGetHwInfo(out int SegCount, out int InCount, out int SnsCount))
-                Console.WriteLine($"Počet znaků: {SegCount}");
-            else
-                Console.WriteLine("error");
-
-            if ((SegCount == 6) && (TxtDisplay.Text.Length != 8))
-            {
-                MessageBox.Show("Pro šestimístný displej je očekáváno 8 znaků!");
-                return;
-            }
-            else if ((SegCount == 4) && (TxtDisplay.Text.Length != 5))
-            {
-                MessageBox.Show("Pro čtyřmístný displej je očekáváno 5 znaků!");
-                return;
-            }
-
             if (MyDevice.CmdSetDataAscii(TxtDisplay.Text))
-                Console.WriteLine($"ok");
+                Console.WriteLine("ok");
             else
                 Console.WriteLine("error");
 
@@ -96,7 +80,7 @@ namespace TestApp
             <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
-        <TextBox x:Name="TxtDisplay" Text="123456:." HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap" Width="100px" />
+        <TextBox x:Name="TxtDisplay" Text="12:34.56" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap" Width="100px" />
         <Button Grid.Column="1" Content="Zobrazit" Margin="20" Click="Show_Click"/>
     </Grid>
 </Window>

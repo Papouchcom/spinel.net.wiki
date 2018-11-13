@@ -134,12 +134,12 @@ Zobrazení dat na displeji - vstupem je string.
 ```c#
 public bool CmdSetDataAscii(string ascii)
 ```
-`ascii` řetězec dat k zobrazení na displeji. 5 znaků pro čtyřmístný displej, 8 znaků pro šestimístný. Formátování řetězce je popsáno v dokumentaci displeje.  
+`ascii` řetězec dat k zobrazení na displeji. Nepoužitá místa vyplňte mezerami. Formátování řetězce je detailněji popsáno v dokumentaci displeje.  
 #### Příklad:
 ```c#
 // Zobrazení řetězce 12:34.56 na 6-místném displeji
-if (MyDevice.CmdSetDataAscii("123456:."))
-    Console.WriteLine($"ok");
+if (MyDevice.CmdSetDataAscii("12:34.56"))
+    Console.WriteLine("ok");
 else
     Console.WriteLine("error");
 ```

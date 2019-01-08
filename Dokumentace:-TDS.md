@@ -1,10 +1,11 @@
-Funkce jsou určeny pro displeje TDS57-4, TDS57-6, TDS101-4 a TDS101-6.
+Funkce jsou určeny pro displeje TDS57-4, TDS57-6, TDS101-4 a TDS101-6 od [papouch.com](https://www.papouch.com/cz/shop/product/tds-rs-segmentovy-led-displej-s-rs485/).
 
 #### Hlavní části této stránky:  
 * [Základní příklad použití](#z%C3%A1kladn%C3%AD-p%C5%99%C3%ADklad-pou%C5%BEit%C3%AD)
 * [Dokumentace funkcí](#funkce)
 
 #### Může se hodit: 
+* Odkaz na papouch.com: [Kompletní info o TDS RS](https://www.papouch.com/cz/shop/product/tds-rs-segmentovy-led-displej-s-rs485/)
 * [Dokumentace společných funkcí protokolu Spinel](https://github.com/Papouchcom/spinel.net/wiki/Dokumentace:-Spole%C4%8Dn%C3%A9-funkce) - většinu těchto funkcí umí i displeje TDS
 * [Dokumentace funkce `SendAndReceive()`](https://github.com/Papouchcom/spinel.net/wiki/Spinel:-Ostatn%C3%AD-instrukce), kterou můžete snadno začít používat vlastní instrukce nebo ty, které nejsou v naší knihovně implementovány.  
 

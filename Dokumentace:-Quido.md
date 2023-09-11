@@ -346,6 +346,22 @@ private void OnPacketReceive(PacketSpinel97 packet)
 #### Výstup:
 > Receive Packet > 2A-61-00-06-31-00-0D-08-28-0D
 
+## `CmdGetIOCounts()` - zjištění počtu vstupů, výstupů a teploměrů
+#### Deklarace:
+```c#
+public Boolean CmdGetIOCounts(out int inputsCount, out int outputsCount, out int thermsCount);
+```
+Zjistí počet vstupů, výstupů a vstupů pro teploměr  
+#### Příklad z Quida se čtyřmi vstupy:
+```c#
+if (quido.CmdGetIOCounts(out int inputsCount, out int outputsCount, out int thermsCount))
+{
+    Console.WriteLine($"Quido has {inputsCount} inputs, {outputsCount} outputs and {thermsCount} thermometer");
+}
+```
+#### Výstup: 
+> Quido has 8 inputs, 8 outputs and 1 thermometer
+
 # Teploměr
 ## `CmdGetTemperature()` - měření teploty
 Quido umí měřit teplotu pomocí externího senzoru. (Senzor není standardní součástí každého Quida.)

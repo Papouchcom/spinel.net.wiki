@@ -10,8 +10,8 @@
 ## Changelog - přehled důležitých změn
 #### 2023-09-11  
 1. BugFix: Oprava parsování paketů z příchozích dat. ([commit](https://github.com/Papouchcom/spinel.net/commit/b76f69af160961392d02c0b82c8d485a31630be9))
-2. Nová instrukce CmdGetRuntime, která přečte dobu od zapnutí nebo restartu zařízení (v sekundách). ([commit](https://github.com/Papouchcom/spinel.net/commit/eff6c3b66861f098b1f57c5d7dfe2aed06999e73))
-3. Přidána instrukce Quida pro zjištění počtu vstupů, výstupů a teploměrů. ([commit](https://github.com/Papouchcom/spinel.net/commit/065250723e9d33e55beedb1bfc0e7a5b87db75e7))
+2. Nová instrukce `CmdGetRuntime()`, která přečte dobu od zapnutí nebo restartu zařízení (v sekundách). ([commit](https://github.com/Papouchcom/spinel.net/commit/eff6c3b66861f098b1f57c5d7dfe2aed06999e73))
+3. Přidána instrukce Quida `CmdGetIOCounts()` pro zjištění počtu vstupů, výstupů a teploměrů. ([commit](https://github.com/Papouchcom/spinel.net/commit/065250723e9d33e55beedb1bfc0e7a5b87db75e7))
 4. Nejnovější verze knihovej je v /Latest. ([commit](https://github.com/Papouchcom/spinel.net/commit/4b6d0fa635e2ee5b39316208f2b73678a512a766))
 
 #### 2018-09-21 ([commit](https://github.com/Papouchcom/spinel.net/commit/fe49ba79c2b3b873d32b9999f010a362b8e56c30))  

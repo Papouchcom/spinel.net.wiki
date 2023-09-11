@@ -352,7 +352,7 @@ private void OnPacketReceive(PacketSpinel97 packet)
 public Boolean CmdGetIOCounts(out int inputsCount, out int outputsCount, out int thermsCount);
 ```
 Zjistí počet vstupů, výstupů a vstupů pro teploměr  
-#### Příklad z Quida se čtyřmi vstupy:
+#### Příklad z Quida ETH 8/8:
 ```c#
 if (quido.CmdGetIOCounts(out int inputsCount, out int outputsCount, out int thermsCount))
 {
